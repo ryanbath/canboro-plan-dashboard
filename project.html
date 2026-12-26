@@ -3566,6 +3566,130 @@ details.panel[open] .chev { transform: rotate(180deg); }
   margin-top: 2px;
 }
 
+
+/* ============================================================================
+   QUOTE BUNDLES (Grouped Lump-Sum Pricing) — PPS-9
+   ============================================================================ */
+.qb-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-4);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 768px) { .qb-panel { padding: var(--sp-6); } }
+.qb-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.qb-title { margin: 0; font-size: var(--fs-section); line-height: var(--lh-section); font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.qb-desc { margin: var(--sp-1) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-secondary); max-width: 68ch; }
+.qb-presets { margin-top: var(--sp-4); }
+.qb-presets-label { display: block; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--ink-secondary); margin-bottom: var(--sp-2); }
+.qb-preset-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.qb-preset-btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-height: 44px; padding: var(--sp-2) var(--sp-4);
+  font: inherit; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 500;
+  color: var(--accent); background: var(--bg-card);
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill); cursor: pointer;
+}
+.qb-preset-btn:hover:not(:disabled) { background: var(--accent-soft); }
+.qb-preset-btn:disabled { color: var(--ink-muted); border-color: var(--line); cursor: default; background: var(--bg-subtle); }
+.qb-preset-count { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 500; color: var(--ink-muted); }
+.qb-list { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-4); }
+.qb-empty { margin: var(--sp-4) 0 0; padding: var(--sp-4); background: var(--bg-subtle); border-radius: var(--r-card); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-secondary); }
+.qb-card { border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--sp-4); background: var(--bg-card); }
+.qb-card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.qb-card-main { flex: 1 1 220px; min-width: 0; }
+.qb-card-name { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.qb-card-meta { margin: var(--sp-1) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-secondary); overflow-wrap: anywhere; }
+.qb-card-note { margin: var(--sp-2) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-muted); overflow-wrap: anywhere; }
+.qb-card-price { text-align: right; }
+.qb-card-price .qs-val-sm { font-variant-numeric: tabular-nums; }
+.qb-card-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.qb-items { margin-top: var(--sp-2); }
+.qb-items > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--link); }
+.qb-items ul { margin: var(--sp-1) 0 0; padding-left: var(--sp-6); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-secondary); }
+.qb-items li { margin: var(--sp-1) 0; }
+.qb-pill-accepted, .qb-pill-included { background: var(--success-bg); color: var(--success-ink); border-color: var(--success-border); }
+.qb-pill-quoted, .qb-pill-allowance { background: var(--bg-warn); color: var(--gold-text); border-color: var(--border-warn); }
+.qb-pill-pending, .qb-pill-excluded { background: var(--bg-subtle); color: var(--ink-secondary); border-color: var(--line-strong); }
+.qb-total-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--sp-2); margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); }
+.qb-total-row strong { font-variant-numeric: tabular-nums; }
+
+/* Coverage readout */
+.qb-coverage { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--bg-subtle); border-radius: var(--r-card); }
+.qb-coverage-main { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--ink); }
+.qb-coverage-break { margin: var(--sp-1) 0 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-secondary); }
+.qb-coverage-bar { display: flex; height: 8px; margin-top: var(--sp-2); border-radius: var(--r-pill); overflow: hidden; background: var(--line); }
+.qb-coverage-bar span { display: block; height: 100%; }
+.qb-seg-bundled { background: var(--accent); }
+.qb-seg-solo { background: var(--success-border); }
+.budget-breakdown { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.budget-breakdown .trade-sub-pill strong { font-variant-numeric: tabular-nums; }
+
+/* MTO row: bundle select checkbox + badge */
+.qb-pick {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-height: 44px; min-width: 44px; padding: 0 var(--sp-2) 0 0;
+  cursor: pointer; font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--ink-secondary);
+  border-radius: var(--r-control);
+}
+.qb-pick input[type="checkbox"] { width: 20px; height: 20px; margin: 0 0 0 var(--sp-3); accent-color: var(--accent); cursor: pointer; }
+.qb-pick.is-on { color: var(--accent); }
+.qb-pick-text { white-space: nowrap; }
+.pill-qb { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-optional); max-width: 100%; overflow-wrap: anywhere; }
+.qb-in-note { display: block; margin-top: var(--sp-1); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--accent); }
+.price-input.qb-locked, .price-input:disabled { background: var(--bg-subtle); color: var(--ink-muted); cursor: not-allowed; }
+tr.qb-row-selected > td, .mto-card.qb-row-selected { box-shadow: inset 3px 0 0 var(--accent); }
+.mto-card-top .qb-pick { margin-left: auto; align-self: flex-start; }
+
+/* Selection bar (fixed, only while >= 1 item checked) */
+.qb-selbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: var(--bg-card); border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 12px rgba(26, 26, 26, 0.08);
+  padding: var(--sp-2) var(--sp-4);
+  padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
+}
+.qb-selbar[hidden] { display: none; }
+.qb-selbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.qb-selbar-count { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--ink); }
+.qb-selbar-actions { display: flex; gap: var(--sp-2); flex: 1 1 auto; justify-content: flex-end; }
+.qb-selbar .btn { min-height: 44px; }
+.qb-selbar .btn-primary { min-height: 48px; }
+body.qb-selbar-open { padding-bottom: 96px; }
+@media (max-width: 767px) {
+  .qb-selbar-inner { flex-direction: column; align-items: stretch; }
+  .qb-selbar-actions .btn { flex: 1 1 auto; }
+  .qb-card-price { text-align: left; }
+}
+
+/* Bundle editor modal */
+#qbModal .modal { max-width: 640px; }
+.qb-form-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+@media (min-width: 768px) { .qb-form-grid.two { grid-template-columns: 1fr 1fr; } }
+.qb-price-wrap { position: relative; }
+.qb-price-wrap .price-prefix { position: absolute; left: var(--sp-3); top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+.qb-price-wrap input { padding-left: var(--sp-6); width: 100%; }
+#qbModal input[type="text"], #qbModal input[type="number"], #qbModal select, #qbModal textarea { font-size: var(--fs-body); min-height: 44px; }
+#qbModal textarea { min-height: 72px; resize: vertical; }
+.qb-editor-items { border: 1px solid var(--line); border-radius: var(--r-card); }
+.qb-editor-items-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--bg-subtle); border-bottom: 1px solid var(--line); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500; color: var(--ink-secondary); }
+.qb-editor-list { max-height: 280px; overflow-y: auto; }
+.qb-editor-group { padding: var(--sp-2) var(--sp-3) 0; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.qb-editor-item { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: var(--sp-1) var(--sp-3); cursor: pointer; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink); border-bottom: 1px solid var(--line); }
+.qb-editor-item input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--accent); }
+.qb-editor-item small { display: block; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--ink-muted); }
+.qb-editor-item.is-other { color: var(--ink-muted); }
+.qb-add-toggle { margin-top: var(--sp-2); }
+#qbModal .modal-foot { justify-content: space-between; }
+.qb-foot-right { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-left: auto; }
+@media print { .qb-selbar, .qb-pick { display: none !important; } }
+
+/* Keep toasts clear of the fixed bundle selection bar */
+body.qb-selbar-open .toast { bottom: 136px; }
+@media (min-width: 768px) { body.qb-selbar-open .toast { bottom: 88px; } }
+
 </style>
 </head>
 <body>
@@ -8183,6 +8307,708 @@ renderChecklistsAndMembers = function(p) {
   const mg = document.getElementById("memberGrid");
   if (mg) mg.innerHTML = humanizeEngText(mg.innerHTML);
 };
+
+
+/* ============================================================================
+   QUOTE BUNDLES (Grouped Lump-Sum Pricing) — PPS-9
+   Storage is namespaced per project AND per view:
+     owner   -> canboro_quote_bundles_owner_v1_<CODE>    (lump-sum prices, status, private notes)
+     builder -> canboro_quote_bundles_builder_v1_<CODE>  (scope status + builder package note only)
+   Builder View never reads the owner key.
+   ============================================================================ */
+const QB_OWNER_STATUSES = [
+  { key: "pending",  label: "Pending" },
+  { key: "quoted",   label: "Quoted" },
+  { key: "accepted", label: "Accepted" },
+];
+const QB_BUILDER_STATUSES = [
+  { key: "included",  label: "Included in Our Quote" },
+  { key: "excluded",  label: "Excluded / By Owner" },
+  { key: "allowance", label: "Allowance" },
+];
+const QB_PRESETS = [
+  { key: "foundation", label: "Foundation & Slab" },
+  { key: "framing",    label: "Framing & Hardware" },
+  { key: "shell",      label: "Exterior Shell" },
+];
+
+let qbSelected = new Set();
+let qbSelContext = "";
+let qbEditor = null; // { id, ids:Set, showAdd:false, preset:null }
+
+function qbIsCountable(row) { return !row.isTotal && row.unit !== "-"; }
+
+function qbAllRows(p) {
+  const out = [];
+  p.sections.forEach(sec => sec.rows.forEach(r => { if (qbIsCountable(r)) out.push({ row: r, sec }); }));
+  return out;
+}
+
+function qbPresetMatches(presetKey, row, sec) {
+  const name = String(row.item || "");
+  if (presetKey === "foundation") return sec.key === "concrete";
+  if (presetKey === "shell") return sec.key === "envelope";
+  if (presetKey === "framing") {
+    if (sec.key === "framing") return true;
+    if (sec.key === "hardware") return !/^(OH garage door|Man door|Window)\b/i.test(name.trim());
+    return false;
+  }
+  return false;
+}
+
+function qbStorageKey(code) {
+  return "canboro_quote_bundles_" + (isOwner() ? "owner" : "builder") + "_v1_" + code;
+}
+
+function qbSanitize(list, code) {
+  if (!Array.isArray(list)) return [];
+  const valid = new Set(qbAllRows(PROJECTS[code]).map(e => e.row.id));
+  const owner = isOwner();
+  const seen = new Set();
+  const out = [];
+  list.forEach((b, i) => {
+    if (!b || typeof b !== "object") return;
+    const ids = (Array.isArray(b.itemIds) ? b.itemIds : []).filter(id => valid.has(id) && !seen.has(id));
+    ids.forEach(id => seen.add(id));
+    const base = {
+      id: typeof b.id === "string" && b.id ? b.id : ("qb" + Date.now() + "_" + i),
+      name: String(b.name || "Quote Bundle").slice(0, 80),
+      trade: String(b.trade || "").slice(0, 80),
+      itemIds: ids,
+    };
+    if (owner) {
+      base.price = typeof b.price === "string" ? b.price : "";
+      base.status = QB_OWNER_STATUSES.some(s => s.key === b.status) ? b.status : "pending";
+      base.notes = String(b.notes || "").slice(0, 240);
+    } else {
+      base.scope = QB_BUILDER_STATUSES.some(s => s.key === b.scope) ? b.scope : "included";
+      base.packageNote = String(b.packageNote || "").slice(0, 240);
+    }
+    out.push(base);
+  });
+  return out;
+}
+
+function qbGetBundles(code = state.projectCode) {
+  if (!PROJECTS[code]) return [];
+  if (!state.qbCache) state.qbCache = {};
+  const key = qbStorageKey(code);
+  if (state.qbCache[key]) return state.qbCache[key];
+  let list = [];
+  try { list = JSON.parse(window.localStorage.getItem(key) || "[]"); } catch { list = []; }
+  state.qbCache[key] = qbSanitize(list, code);
+  return state.qbCache[key];
+}
+
+function qbSaveBundles() {
+  const key = qbStorageKey(state.projectCode);
+  try { window.localStorage.setItem(key, JSON.stringify(qbGetBundles())); } catch {}
+}
+
+function qbBundleForRow(rowId) {
+  return qbGetBundles().find(b => b.itemIds.includes(rowId)) || null;
+}
+
+function qbParsePrice(v) {
+  if (typeof v !== "string" || v.trim() === "") return null;
+  const n = parseFloat(v.replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function qbNewId() { return "qb" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* ---------- Budget math: bundles + unbundled solo prices (no double count) ---------- */
+const _qbOrigComputeBudget = computeBudget;
+computeBudget = function(p, onlyChecked = true) {
+  const b = _qbOrigComputeBudget(p, onlyChecked);
+  if (!isOwner()) return b;
+  const bundles = qbGetBundles(p.code);
+  const bundled = new Set();
+  bundles.forEach(bu => bu.itemIds.forEach(id => bundled.add(id)));
+  let excluded = 0, excludedCnt = 0, soloSub = 0, soloCnt = 0;
+  p.sections.forEach(s => {
+    let tSub = 0, tCnt = 0;
+    s.rows.forEach(r => {
+      if (!qbIsCountable(r)) return;
+      if (onlyChecked && !state.rowChecked[r.id]) return;
+      const lt = getRowLineTotal(r);
+      if (lt === null) return;
+      if (bundled.has(r.id)) { excluded += lt; excludedCnt++; }
+      else { tSub += lt; tCnt++; soloSub += lt; soloCnt++; }
+    });
+    b.byTrade[s.key] = { title: s.shortTitle, subtotal: tSub, count: tCnt };
+  });
+  let bundleSum = 0, bundlePriced = 0;
+  bundles.forEach(bu => { const pr = qbParsePrice(bu.price); if (pr !== null) { bundleSum += pr; bundlePriced++; } });
+  b.soloSubtotal = soloSub;
+  b.soloPricedCount = soloCnt;
+  b.bundleSubtotal = bundleSum;
+  b.bundlePricedCount = bundlePriced;
+  b.excludedSoloCount = excludedCnt;
+  b.subtotal = soloSub + bundleSum;
+  b.hst = state.includeHst ? b.subtotal * HST_RATE : 0;
+  b.total = b.subtotal + b.hst;
+  b.pricedCount = soloCnt + bundlePriced;
+  return b;
+};
+
+function qbCoverage(p) {
+  const bundles = qbGetBundles(p.code);
+  const bundled = new Set();
+  bundles.forEach(bu => bu.itemIds.forEach(id => bundled.add(id)));
+  const owner = isOwner();
+  let total = 0, inBundle = 0, solo = 0, unpriced = 0;
+  qbAllRows(p).forEach(({ row }) => {
+    if (!state.rowChecked[row.id]) return;
+    total++;
+    if (bundled.has(row.id)) inBundle++;
+    else if (owner && getRowLineTotal(row) !== null) solo++;
+    else unpriced++;
+  });
+  return { total, bundled: inBundle, solo, unpriced, covered: inBundle + solo };
+}
+
+/* ---------- DOM scaffolding ---------- */
+function qbEnsureDom() {
+  const budgetCard = document.getElementById("budgetCard");
+  if (budgetCard && !document.getElementById("qbPanel")) {
+    const panel = document.createElement("section");
+    panel.className = "qb-panel";
+    panel.id = "qbPanel";
+    panel.setAttribute("aria-labelledby", "qbHeading");
+    budgetCard.insertAdjacentElement("afterend", panel);
+  }
+  if (budgetCard && !document.getElementById("qbBudgetBreakdown")) {
+    const bd = document.createElement("div");
+    bd.className = "budget-breakdown";
+    bd.id = "qbBudgetBreakdown";
+    const cov = document.createElement("div");
+    cov.id = "qbBudgetCoverage";
+    const trades = document.getElementById("budgetTradesRow");
+    (trades || budgetCard).insertAdjacentElement("afterend", bd);
+    bd.insertAdjacentElement("afterend", cov);
+  }
+  const mto = document.getElementById("mtoContainer");
+  if (mto && !document.getElementById("qbSelBar")) {
+    const bar = document.createElement("div");
+    bar.className = "qb-selbar";
+    bar.id = "qbSelBar";
+    bar.hidden = true;
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Quote bundle selection");
+    bar.innerHTML =
+      '<div class="qb-selbar-inner">' +
+        '<span class="qb-selbar-count" id="qbSelCount" aria-live="polite">0 items selected</span>' +
+        '<div class="qb-selbar-actions">' +
+          '<button type="button" class="btn" id="qbSelClear">Clear</button>' +
+          '<button type="button" class="btn btn-primary" id="qbSelGroup">Group into Quote Bundle</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(bar);
+  }
+  if (!document.getElementById("qbModal")) {
+    const m = document.createElement("div");
+    m.className = "modal-backdrop";
+    m.id = "qbModal";
+    m.hidden = true;
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.setAttribute("aria-labelledby", "qbModalTitle");
+    m.innerHTML =
+      '<div class="modal">' +
+        '<div class="modal-head">' +
+          '<h2 class="modal-title" id="qbModalTitle">Quote Bundle</h2>' +
+          '<button type="button" class="btn btn-quiet btn-icon" id="qbModalClose" aria-label="Close bundle editor">×</button>' +
+        '</div>' +
+        '<form class="modal-body" id="qbForm" novalidate></form>' +
+        '<div class="modal-foot" id="qbModalFoot"></div>' +
+      '</div>';
+    document.body.appendChild(m);
+    m.addEventListener("click", e => { if (e.target === m) qbCloseEditor(); });
+  }
+}
+
+/* ---------- Panel ---------- */
+function qbStatusPill(b) {
+  if (isOwner()) {
+    const s = QB_OWNER_STATUSES.find(x => x.key === b.status) || QB_OWNER_STATUSES[0];
+    return '<span class="pill qb-pill-' + s.key + '">' + s.label + '</span>';
+  }
+  const s = QB_BUILDER_STATUSES.find(x => x.key === b.scope) || QB_BUILDER_STATUSES[0];
+  return '<span class="pill qb-pill-' + s.key + '">' + s.label + '</span>';
+}
+
+function qbItemName(p, id) {
+  for (const e of qbAllRows(p)) if (e.row.id === id) return e.row.item;
+  return id;
+}
+
+function qbRenderPanel() {
+  qbEnsureDom();
+  const panel = document.getElementById("qbPanel");
+  if (!panel) return;
+  const p = getProj();
+  const owner = isOwner();
+  const bundles = qbGetBundles(p.code);
+  const bundled = new Set();
+  bundles.forEach(b => b.itemIds.forEach(id => bundled.add(id)));
+
+  const presets = QB_PRESETS.map(pr => {
+    const ids = qbAllRows(p).filter(e => qbPresetMatches(pr.key, e.row, e.sec) && state.rowChecked[e.row.id] && !bundled.has(e.row.id)).map(e => e.row.id);
+    return '<button type="button" class="qb-preset-btn" data-qb-preset="' + pr.key + '"' + (ids.length ? "" : " disabled") + '>' +
+      escapeHtml(pr.label) + ' <span class="qb-preset-count">' + (ids.length ? ids.length + " items" : "all grouped") + '</span></button>';
+  }).join("");
+
+  const cards = bundles.map(b => {
+    const n = b.itemIds.length;
+    const meta = [];
+    if (b.trade) meta.push(escapeHtml(b.trade));
+    meta.push(n + (n === 1 ? " item" : " items"));
+    let right = "";
+    if (owner) {
+      const pr = qbParsePrice(b.price);
+      right = '<div class="qb-card-price"><span class="stat-label">Lump-Sum Price</span><div class="qs-val-sm" data-qb-price-display="' + b.id + '">' +
+        (pr !== null ? fmtMoney(pr) : "No price yet") + '</div></div>';
+    }
+    const note = owner ? b.notes : b.packageNote;
+    return '<article class="qb-card" data-qb-card="' + b.id + '">' +
+      '<div class="qb-card-top">' +
+        '<div class="qb-card-main">' +
+          '<h4 class="qb-card-name">' + escapeHtml(b.name) + ' ' + qbStatusPill(b) + '</h4>' +
+          '<p class="qb-card-meta">' + meta.join(" · ") + '</p>' +
+          (note ? '<p class="qb-card-note">' + escapeHtml(note) + '</p>' : '') +
+        '</div>' + right +
+      '</div>' +
+      '<details class="qb-items"><summary>Show ' + n + ' grouped ' + (n === 1 ? "item" : "items") + '</summary><ul>' +
+        b.itemIds.map(id => '<li>' + escapeHtml(qbItemName(p, id)) + '</li>').join("") +
+      '</ul></details>' +
+      '<div class="qb-card-actions">' +
+        '<button type="button" class="btn" data-qb-edit="' + b.id + '">Edit ' + (owner ? "Bundle" : "Package") + '</button>' +
+        '<button type="button" class="btn btn-danger-quiet" data-qb-ungroup="' + b.id + '">Ungroup</button>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  let totalRow = "";
+  if (owner && bundles.length) {
+    const sum = bundles.reduce((a, b) => a + (qbParsePrice(b.price) || 0), 0);
+    totalRow = '<div class="qb-total-row"><span>Quote Bundles total</span><strong id="qbBundlesTotal">' + fmtMoney(sum) + '</strong></div>';
+  }
+
+  panel.innerHTML =
+    '<div class="qb-head"><div>' +
+      '<h3 class="qb-title" id="qbHeading"><span>' + (owner ? "Quote Bundles" : "Scope Packages") + '</span> ' +
+        '<span class="pill pill-unverified">' + (owner ? "Grouped Lump-Sum Quotes" : "Group Items · Included / Excluded") + '</span></h3>' +
+      '<p class="qb-desc">' + (owner
+        ? "Contractors usually quote a package, not every nail. Tick items in the take-off below and tap <strong>Group into Quote Bundle</strong>, or start with a 1-tap preset. Bundled items are priced once, by the bundle."
+        : "Group take-off items into scope packages and mark each as included in your quote, excluded / by owner, or an allowance. Tick items below, or start with a 1-tap preset.") + '</p>' +
+    '</div></div>' +
+    '<div class="qb-presets"><span class="qb-presets-label">1-tap trade presets</span><div class="qb-preset-row">' + presets + '</div></div>' +
+    (bundles.length ? '<div class="qb-list" id="qbList">' + cards + '</div>' + totalRow
+      : '<p class="qb-empty" id="qbEmpty">' + (owner ? "No quote bundles yet." : "No scope packages yet.") + ' Use a preset above, or tick items in the Material Take-Off.</p>') +
+    '<div id="qbPanelCoverage"></div>';
+  qbRenderCoverage();
+}
+
+function qbCoverageHtml(p) {
+  const c = qbCoverage(p);
+  const owner = isOwner();
+  const pct = (n) => c.total ? (n / c.total * 100).toFixed(1) + "%" : "0%";
+  if (owner) {
+    return '<div class="qb-coverage" data-qb-coverage>' +
+      '<p class="qb-coverage-main">' + c.covered + ' of ' + c.total + ' MTO items covered</p>' +
+      '<p class="qb-coverage-break">' + c.bundled + ' bundled · ' + c.solo + ' solo priced · ' + c.unpriced + ' unpriced</p>' +
+      '<div class="qb-coverage-bar" aria-hidden="true"><span class="qb-seg-bundled" style="width:' + pct(c.bundled) + '"></span><span class="qb-seg-solo" style="width:' + pct(c.solo) + '"></span></div>' +
+    '</div>';
+  }
+  return '<div class="qb-coverage" data-qb-coverage>' +
+    '<p class="qb-coverage-main">' + c.bundled + ' of ' + c.total + ' MTO items in scope packages</p>' +
+    '<p class="qb-coverage-break">' + c.unpriced + ' not grouped yet</p>' +
+    '<div class="qb-coverage-bar" aria-hidden="true"><span class="qb-seg-bundled" style="width:' + pct(c.bundled) + '"></span></div>' +
+  '</div>';
+}
+
+function qbRenderCoverage() {
+  const p = getProj();
+  const html = qbCoverageHtml(p);
+  const a = document.getElementById("qbPanelCoverage");
+  if (a) a.innerHTML = html;
+  const b = document.getElementById("qbBudgetCoverage");
+  if (b) { b.innerHTML = isOwner() ? html : ""; b.hidden = !isOwner(); }
+  const bd = document.getElementById("qbBudgetBreakdown");
+  if (bd) {
+    if (isOwner()) {
+      const bud = computeBudget(p, true);
+      bd.hidden = false;
+      bd.innerHTML =
+        '<span class="trade-sub-pill">Quote Bundles: <strong id="qbBreakBundles">' + fmtMoney(bud.bundleSubtotal || 0) + '</strong> (' + (bud.bundlePricedCount || 0) + ' priced)</span>' +
+        '<span class="trade-sub-pill">Solo Priced Items: <strong id="qbBreakSolo">' + fmtMoney(bud.soloSubtotal || 0) + '</strong> (' + (bud.soloPricedCount || 0) + ' priced)</span>' +
+        ((bud.excludedSoloCount || 0) > 0 ? '<span class="trade-sub-pill" id="qbBreakExcluded">' + bud.excludedSoloCount + ' solo ' + (bud.excludedSoloCount === 1 ? "price" : "prices") + ' excluded (counted in bundles)</span>' : '');
+    } else {
+      bd.hidden = true;
+      bd.innerHTML = "";
+    }
+  }
+}
+
+/* ---------- MTO row decoration ---------- */
+function qbDecorateRows() {
+  const ctx = state.projectCode + ":" + state.view;
+  if (ctx !== qbSelContext) { qbSelected = new Set(); qbSelContext = ctx; }
+  const container = document.getElementById("mtoContainer");
+  if (!container) return;
+  const owner = isOwner();
+  container.querySelectorAll("[data-row-id]").forEach(el => {
+    const id = el.getAttribute("data-row-id");
+    const row = findRowObj(id);
+    if (!row || !qbIsCountable(row)) return;
+    const bundle = qbBundleForRow(id);
+    const isTr = el.tagName === "TR";
+    // selection checkbox
+    if (!el.querySelector("[data-qb-pick]")) {
+      const lab = document.createElement("label");
+      lab.className = "qb-pick";
+      lab.innerHTML = '<input type="checkbox" data-qb-pick="' + id + '" aria-label="Select ' + escapeHtml(row.item) + ' for a quote bundle"><span class="qb-pick-text">Bundle</span>';
+      if (isTr) {
+        const badges = el.querySelector(".item-badges");
+        if (badges) badges.insertAdjacentElement("afterend", lab);
+      } else {
+        const top = el.querySelector(".mto-card-top");
+        if (top) top.appendChild(lab); else el.insertBefore(lab, el.firstChild);
+      }
+    }
+    const cb = el.querySelector("[data-qb-pick]");
+    if (cb) {
+      cb.checked = qbSelected.has(id);
+      cb.closest(".qb-pick").classList.toggle("is-on", cb.checked);
+    }
+    el.classList.toggle("qb-row-selected", qbSelected.has(id));
+    // badge
+    const badges = el.querySelector(".item-badges");
+    if (badges) {
+      let badge = badges.querySelector(".pill-qb");
+      if (bundle) {
+        if (!badge) { badge = document.createElement("span"); badge.className = "pill pill-qb"; badges.appendChild(badge); }
+        badge.textContent = "In: " + bundle.name;
+        badge.setAttribute("data-qb-badge", id);
+      } else if (badge) badge.remove();
+    }
+    // owner price lock
+    if (owner) {
+      el.querySelectorAll('[data-price-input="' + id + '"]').forEach(inp => {
+        inp.disabled = !!bundle;
+        inp.classList.toggle("qb-locked", !!bundle);
+        if (bundle) inp.title = "Included in " + bundle.name + " — priced by the bundle";
+        else inp.removeAttribute("title");
+      });
+      el.querySelectorAll('[data-line-total="' + id + '"]').forEach(lt => {
+        let note = lt.parentElement.querySelector(".qb-in-note");
+        if (bundle) {
+          lt.hidden = true;
+          if (!note) { note = document.createElement("span"); note.className = "qb-in-note"; lt.insertAdjacentElement("afterend", note); }
+          note.textContent = "Included in " + bundle.name;
+        } else {
+          lt.hidden = false;
+          if (note) note.remove();
+        }
+      });
+    }
+  });
+  qbUpdateSelBar();
+}
+
+function qbUpdateSelBar() {
+  const bar = document.getElementById("qbSelBar");
+  if (!bar) return;
+  const n = qbSelected.size;
+  bar.hidden = n === 0;
+  document.body.classList.toggle("qb-selbar-open", n > 0);
+  const c = document.getElementById("qbSelCount");
+  if (c) c.textContent = n + (n === 1 ? " item selected" : " items selected");
+  const g = document.getElementById("qbSelGroup");
+  if (g) g.textContent = isOwner() ? "Group into Quote Bundle" : "Group into Scope Package";
+}
+
+function qbRefreshAll() {
+  qbRenderPanel();
+  qbDecorateRows();
+  updateSummaryStripAndBudget();
+}
+
+/* ---------- Editor ---------- */
+function qbOpenEditor(opts) {
+  qbEnsureDom();
+  const owner = isOwner();
+  const bundles = qbGetBundles();
+  const existing = opts.id ? bundles.find(b => b.id === opts.id) : null;
+  qbEditor = {
+    id: existing ? existing.id : null,
+    ids: new Set(existing ? existing.itemIds : (opts.ids || [])),
+    showAdd: false,
+    preset: opts.preset || null,
+    draft: existing ? { ...existing } : {
+      name: opts.name || "",
+      trade: "",
+      ...(owner ? { price: "", status: "pending", notes: "" } : { scope: "included", packageNote: "" }),
+    },
+  };
+  qbRenderEditor();
+  openModal("qbModal");
+  setTimeout(() => document.getElementById("qbNameInput")?.focus(), 40);
+}
+
+function qbCloseEditor() {
+  closeModal("qbModal");
+  qbEditor = null;
+}
+
+function qbReadEditorFields() {
+  if (!qbEditor) return;
+  const d = qbEditor.draft;
+  const v = (id) => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  if (v("qbNameInput") !== undefined) d.name = v("qbNameInput");
+  if (v("qbTradeInput") !== undefined) d.trade = v("qbTradeInput");
+  if (isOwner()) {
+    if (v("qbPriceInput") !== undefined) d.price = v("qbPriceInput");
+    if (v("qbStatusSelect") !== undefined) d.status = v("qbStatusSelect");
+    if (v("qbNotesInput") !== undefined) d.notes = v("qbNotesInput");
+  } else {
+    if (v("qbScopeSelect") !== undefined) d.scope = v("qbScopeSelect");
+    if (v("qbNotesInput") !== undefined) d.packageNote = v("qbNotesInput");
+  }
+}
+
+function qbRenderEditor() {
+  if (!qbEditor) return;
+  const p = getProj();
+  const owner = isOwner();
+  const d = qbEditor.draft;
+  const bundles = qbGetBundles();
+  const otherOf = (id) => bundles.find(b => b.id !== qbEditor.id && b.itemIds.includes(id)) || null;
+  document.getElementById("qbModalTitle").textContent = qbEditor.id
+    ? (owner ? "Edit Quote Bundle" : "Edit Scope Package")
+    : (owner ? "New Quote Bundle" : "New Scope Package");
+
+  const rows = qbAllRows(p);
+  const inBundle = rows.filter(e => qbEditor.ids.has(e.row.id));
+  const available = rows.filter(e => !qbEditor.ids.has(e.row.id));
+  const itemRow = (e, checked) => {
+    const other = otherOf(e.row.id);
+    return '<label class="qb-editor-item' + (other ? " is-other" : "") + '">' +
+      '<input type="checkbox" data-qb-edit-item="' + e.row.id + '"' + (checked ? " checked" : "") + '>' +
+      '<span>' + escapeHtml(e.row.item) + (other ? '<small>Currently in: ' + escapeHtml(other.name) + ' — ticking moves it here</small>' : '') + '</span>' +
+    '</label>';
+  };
+  const groupedAvail = [];
+  p.sections.forEach(sec => {
+    const list = available.filter(e => e.sec.key === sec.key);
+    if (list.length) groupedAvail.push('<div class="qb-editor-group">' + escapeHtml(sec.shortTitle || sec.title) + '</div>' + list.map(e => itemRow(e, false)).join(""));
+  });
+
+  const statusField = owner
+    ? '<div class="field-group"><label class="field-label" for="qbStatusSelect">Status (optional)</label>' +
+      '<select class="field-select" id="qbStatusSelect">' + QB_OWNER_STATUSES.map(s => '<option value="' + s.key + '"' + (d.status === s.key ? " selected" : "") + '>' + s.label + '</option>').join("") + '</select></div>'
+    : '<div class="field-group"><label class="field-label" for="qbScopeSelect">Scope Package Status</label>' +
+      '<select class="field-select" id="qbScopeSelect">' + QB_BUILDER_STATUSES.map(s => '<option value="' + s.key + '"' + (d.scope === s.key ? " selected" : "") + '>' + s.label + '</option>').join("") + '</select></div>';
+
+  const priceField = owner
+    ? '<div class="field-group"><label class="field-label" for="qbPriceInput">Lump-Sum Price ($ CAD)</label>' +
+      '<div class="qb-price-wrap"><span class="price-prefix" aria-hidden="true">$</span>' +
+      '<input type="number" step="0.01" min="0" inputmode="decimal" class="field-input" id="qbPriceInput" value="' + escapeHtml(d.price || "") + '" placeholder="e.g. 18500"></div></div>'
+    : "";
+
+  document.getElementById("qbForm").innerHTML =
+    '<div class="qb-form-grid two">' +
+      '<div class="field-group"><label class="field-label" for="qbNameInput">' + (owner ? "Bundle Name" : "Package Name") + '</label>' +
+        '<input type="text" class="field-input" id="qbNameInput" maxlength="80" value="' + escapeHtml(d.name || "") + '" placeholder="e.g. Concrete &amp; Slab"></div>' +
+      '<div class="field-group"><label class="field-label" for="qbTradeInput">Trade / Contractor Name</label>' +
+        '<input type="text" class="field-input" id="qbTradeInput" maxlength="80" value="' + escapeHtml(d.trade || "") + '" placeholder="e.g. ABC Concrete Ltd."></div>' +
+    '</div>' +
+    '<div class="qb-form-grid' + (owner ? " two" : "") + '">' + priceField + statusField + '</div>' +
+    '<div class="field-group"><label class="field-label" for="qbNotesInput">' + (owner ? "Notes (optional, private)" : "Builder Package Note (optional)") + '</label>' +
+      '<textarea class="field-input" id="qbNotesInput" maxlength="240" placeholder="' + (owner ? "e.g. includes pump truck and finishing" : "e.g. excludes excavation") + '">' + escapeHtml(owner ? (d.notes || "") : (d.packageNote || "")) + '</textarea></div>' +
+    '<div class="qb-editor-items">' +
+      '<div class="qb-editor-items-head"><span id="qbEditorCount">' + inBundle.length + (inBundle.length === 1 ? " item" : " items") + ' in this ' + (owner ? "bundle" : "package") + '</span><span>Untick to remove</span></div>' +
+      '<div class="qb-editor-list" id="qbEditorInList">' + (inBundle.length ? inBundle.map(e => itemRow(e, true)).join("") : '<p class="qb-empty">No items yet — add some below.</p>') + '</div>' +
+    '</div>' +
+    '<button type="button" class="btn qb-add-toggle" id="qbAddToggle" aria-expanded="' + qbEditor.showAdd + '">' + (qbEditor.showAdd ? "Hide other take-off items" : "+ Add more take-off items") + '</button>' +
+    (qbEditor.showAdd ? '<div class="qb-editor-items" id="qbEditorAddList"><div class="qb-editor-list">' + groupedAvail.join("") + '</div></div>' : '') +
+    '<p class="form-error" id="qbEditorError" hidden></p>';
+
+  document.getElementById("qbModalFoot").innerHTML =
+    (qbEditor.id ? '<button type="button" class="btn btn-danger-quiet" id="qbEditorUngroup">Ungroup</button>' : '<span></span>') +
+    '<div class="qb-foot-right">' +
+      '<button type="button" class="btn" id="qbEditorCancel">Cancel</button>' +
+      '<button type="submit" form="qbForm" class="btn btn-primary" id="qbEditorSave">' + (qbEditor.id ? "Save Changes" : (owner ? "Create Bundle" : "Create Package")) + '</button>' +
+    '</div>';
+}
+
+function qbSaveEditor() {
+  if (!qbEditor) return;
+  qbReadEditorFields();
+  const d = qbEditor.draft;
+  const err = document.getElementById("qbEditorError");
+  const owner = isOwner();
+  if (!qbEditor.ids.size) {
+    err.textContent = "Keep at least 1 item in this " + (owner ? "bundle" : "package") + ", or use Ungroup.";
+    err.hidden = false;
+    return;
+  }
+  if (owner && d.price && qbParsePrice(d.price) === null) {
+    err.textContent = "Enter the lump-sum price as a number, e.g. 18500.";
+    err.hidden = false;
+    return;
+  }
+  const bundles = qbGetBundles();
+  const ids = [...qbEditor.ids];
+  // an item lives in at most one bundle: pull moved items out of others
+  bundles.forEach(b => { if (b.id !== qbEditor.id) b.itemIds = b.itemIds.filter(id => !qbEditor.ids.has(id)); });
+  const name = (d.name || "").trim() || (owner ? "Quote Bundle" : "Scope Package");
+  const rec = owner
+    ? { name, trade: (d.trade || "").trim(), price: (d.price || "").trim(), status: d.status || "pending", notes: (d.notes || "").trim(), itemIds: ids }
+    : { name, trade: (d.trade || "").trim(), scope: d.scope || "included", packageNote: (d.packageNote || "").trim(), itemIds: ids };
+  if (qbEditor.id) {
+    const b = bundles.find(x => x.id === qbEditor.id);
+    Object.assign(b, rec);
+  } else {
+    bundles.push({ id: qbNewId(), ...rec });
+  }
+  // drop bundles emptied by moves
+  for (let i = bundles.length - 1; i >= 0; i--) if (!bundles[i].itemIds.length) bundles.splice(i, 1);
+  qbSaveBundles();
+  qbSelected = new Set();
+  const wasEdit = !!qbEditor.id;
+  qbCloseEditor();
+  qbRefreshAll();
+  showToast((wasEdit ? "Saved " : "Created ") + (owner ? "quote bundle " : "scope package ") + "“" + name + "” (" + ids.length + " items)");
+}
+
+function qbUngroup(id) {
+  const bundles = qbGetBundles();
+  const idx = bundles.findIndex(b => b.id === id);
+  if (idx < 0) return;
+  const removed = bundles[idx];
+  const owner = isOwner();
+  bundles.splice(idx, 1);
+  qbSaveBundles();
+  if (qbEditor) qbCloseEditor();
+  qbRefreshAll();
+  showToast("Ungrouped “" + removed.name + "” — " + removed.itemIds.length + " items" + (owner ? " back to solo pricing" : ""), () => {
+    qbGetBundles().splice(idx, 0, removed);
+    qbSaveBundles();
+    qbRefreshAll();
+  });
+}
+
+/* ---------- Hooks into existing renders ---------- */
+const _qbOrigRenderMto = renderMto;
+renderMto = function(p) {
+  _qbOrigRenderMto(p);
+  qbEnsureDom();
+  qbDecorateRows();
+};
+
+const _qbOrigSyncRow = syncRowUiInPlace;
+syncRowUiInPlace = function(rowId) {
+  _qbOrigSyncRow(rowId);
+  qbDecorateRows();
+  qbRenderCoverage();
+  qbRenderPresetCounts();
+};
+
+const _qbOrigUpdateBudget = updateSummaryStripAndBudget;
+updateSummaryStripAndBudget = function() {
+  _qbOrigUpdateBudget();
+  qbRenderCoverage();
+};
+
+function qbRenderPresetCounts() {
+  // preset availability depends on rowChecked; cheap full panel re-render is safe (panel has no text inputs)
+  qbRenderPanel();
+}
+
+const _qbOrigRenderAll = renderAll;
+renderAll = function() {
+  _qbOrigRenderAll();
+  qbEnsureDom();
+  qbRenderPanel();
+  qbDecorateRows();
+};
+
+/* ---------- Events ---------- */
+document.addEventListener("change", e => {
+  const pick = e.target.closest && e.target.closest("[data-qb-pick]");
+  if (pick) {
+    const id = pick.getAttribute("data-qb-pick");
+    if (pick.checked) qbSelected.add(id); else qbSelected.delete(id);
+    document.querySelectorAll('[data-qb-pick="' + id + '"]').forEach(cb => {
+      cb.checked = pick.checked;
+      cb.closest(".qb-pick").classList.toggle("is-on", pick.checked);
+      const host = cb.closest("[data-row-id]");
+      if (host) host.classList.toggle("qb-row-selected", pick.checked);
+    });
+    qbUpdateSelBar();
+    return;
+  }
+  const ed = e.target.closest && e.target.closest("[data-qb-edit-item]");
+  if (ed && qbEditor) {
+    qbReadEditorFields();
+    const id = ed.getAttribute("data-qb-edit-item");
+    if (ed.checked) qbEditor.ids.add(id); else qbEditor.ids.delete(id);
+    if (ed.checked && !qbEditor.showAdd) qbEditor.showAdd = false;
+    const keepAdd = qbEditor.showAdd;
+    qbRenderEditor();
+    qbEditor.showAdd = keepAdd;
+    return;
+  }
+});
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (!t.closest) return;
+  if (t.closest("#qbSelClear")) {
+    qbSelected = new Set();
+    qbDecorateRows();
+    return;
+  }
+  if (t.closest("#qbSelGroup")) {
+    if (!qbSelected.size) return;
+    qbOpenEditor({ ids: [...qbSelected] });
+    return;
+  }
+  const pre = t.closest("[data-qb-preset]");
+  if (pre && !pre.disabled) {
+    const key = pre.getAttribute("data-qb-preset");
+    const p = getProj();
+    const bundles = qbGetBundles();
+    const bundled = new Set();
+    bundles.forEach(b => b.itemIds.forEach(id => bundled.add(id)));
+    const ids = qbAllRows(p).filter(x => qbPresetMatches(key, x.row, x.sec) && state.rowChecked[x.row.id] && !bundled.has(x.row.id)).map(x => x.row.id);
+    if (!ids.length) return;
+    const label = (QB_PRESETS.find(x => x.key === key) || {}).label || "Quote Bundle";
+    qbOpenEditor({ ids, name: label, preset: key });
+    return;
+  }
+  const edit = t.closest("[data-qb-edit]");
+  if (edit) { qbOpenEditor({ id: edit.getAttribute("data-qb-edit") }); return; }
+  const ung = t.closest("[data-qb-ungroup]");
+  if (ung) { qbUngroup(ung.getAttribute("data-qb-ungroup")); return; }
+  if (t.closest("#qbModalClose") || t.closest("#qbEditorCancel")) { qbCloseEditor(); return; }
+  if (t.closest("#qbEditorUngroup")) { if (qbEditor && qbEditor.id) qbUngroup(qbEditor.id); return; }
+  if (t.closest("#qbAddToggle")) {
+    qbReadEditorFields();
+    qbEditor.showAdd = !qbEditor.showAdd;
+    qbRenderEditor();
+    return;
+  }
+});
+
+document.addEventListener("submit", e => {
+  if (e.target && e.target.id === "qbForm") {
+    e.preventDefault();
+    qbSaveEditor();
+  }
+});
 
 // Ensure Budget Builder header restores cleanly when switching preview -> owner
 const _origApplyChrome = applyViewChrome;
