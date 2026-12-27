@@ -3801,6 +3801,342 @@ body.qb-selbar-open .toast { bottom: 136px; }
 input[type="checkbox"] { font-size: 16px; }
 .pm-num, .pm-verified { white-space: nowrap; }
 
+
+/* ==================== PPS-16 HOMEOWNER PLANNING TOOLKIT ==================== */
+.dl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border-left: 4px solid var(--accent);
+}
+@media (min-width: 768px) { .dl-bar { padding: var(--sp-4) var(--sp-6); } }
+.dl-bar-copy { flex: 1 1 320px; min-width: 0; }
+.dl-bar-title {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  color: var(--ink);
+}
+.dl-bar-note {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-secondary);
+}
+.dl-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  flex: 0 1 auto;
+}
+.dl-bar-actions .btn { min-height: 48px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.btn-dl-pdf { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+.btn-dl-pdf:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-dl-csv { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.btn-dl-csv:hover { background: var(--accent-soft); }
+
+.toolkit-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+.tk-card { padding: var(--sp-4); }
+@media (min-width: 768px) { .tk-card { padding: var(--sp-6); } }
+.tk-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.tk-card-head-copy { flex: 1 1 320px; min-width: 0; }
+.tk-card-title {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  color: var(--ink);
+}
+.tk-card-sub {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-secondary);
+}
+.tk-card-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* Quote request email */
+.quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.quote-actions .btn { min-height: 48px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.quote-status {
+  margin: 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 500;
+  color: var(--success-ink);
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.quote-status:empty { display: none; }
+.quote-status.is-manual { color: var(--gold-text); }
+details.quote-preview { margin-top: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-card); }
+details.quote-preview > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  cursor: pointer;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 500;
+  color: var(--accent);
+  border-radius: var(--r-card);
+}
+details.quote-preview > summary::-webkit-details-marker { display: none; }
+details.quote-preview > summary::before { content: "▸"; font-size: var(--fs-label); }
+details.quote-preview[open] > summary::before { content: "▾"; }
+details.quote-preview > summary:hover { background: var(--bg-subtle); }
+.quote-preview-body { padding: 0 var(--sp-4) var(--sp-4); }
+.quote-preview-label {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.quote-preview-subject {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.quote-preview-text {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--bg-subtle);
+  border-radius: var(--r-control);
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Timeline */
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+@media (min-width: 768px) { .timeline-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); } }
+@media (min-width: 1024px) { .timeline-list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3); } }
+.timeline-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: var(--sp-3);
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .timeline-step { grid-template-columns: 1fr; row-gap: var(--sp-2); }
+}
+.timeline-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.timeline-step.is-early .timeline-num { background: var(--gold-text); }
+@media (min-width: 768px) {
+  .timeline-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 32px;
+    right: calc(-1 * var(--sp-3));
+    height: 2px;
+    background: var(--line);
+  }
+}
+@media (max-width: 767px) {
+  .timeline-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: calc(-1 * var(--sp-3));
+    left: 15px;
+    width: 2px;
+    background: var(--line);
+  }
+}
+.timeline-body { min-width: 0; }
+.timeline-name {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (min-width: 1024px) { .timeline-name { font-size: var(--fs-label); line-height: var(--lh-label); min-height: 40px; } }
+.timeline-time {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-secondary);
+}
+.timeline-flag {
+  display: inline-block;
+  margin-top: var(--sp-1);
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--bg-warn);
+  border: 1px solid var(--border-warn);
+  color: var(--gold-text);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+}
+.timeline-caption {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-muted);
+}
+
+/* Permit checklist + builder questions */
+.toolkit-two-col { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+@media (min-width: 1024px) { .toolkit-two-col { grid-template-columns: 1fr 1fr; align-items: start; } }
+.permit-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  margin: 0 0 var(--sp-4);
+  background: var(--bg-warn);
+  border: 1px solid var(--border-warn);
+  border-left: 4px solid var(--gold-text);
+  border-radius: var(--r-card);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+}
+.permit-warning svg { flex-shrink: 0; margin-top: var(--sp-1); }
+.permit-warning strong { color: var(--gold-text); }
+.permit-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.permit-check-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+}
+.permit-check-box {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 2px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg-card);
+}
+.permit-check-item small {
+  display: block;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-secondary);
+}
+.builder-q-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  counter-reset: bq;
+}
+@media (min-width: 768px) and (max-width: 1023px) { .builder-q-list { grid-template-columns: 1fr 1fr; } }
+.builder-q {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  counter-increment: bq;
+}
+.builder-q::before {
+  content: counter(bq);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+.builder-q-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+.builder-q-text {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-secondary);
+}
+@media (max-width: 767px) {
+  .dl-bar-actions, .tk-card-actions, .quote-actions { width: 100%; }
+  .dl-bar-actions .btn, .tk-card-actions .btn, .quote-actions .btn { width: 100%; white-space: normal; text-align: center; }
+}
+
+/* Printable permit checklist (1 page) */
+#printPermitChecklist { display: none; }
+@media print {
+  @page { size: letter portrait; margin: 12mm; }
+  body.printing-permit { background: #FFFFFF !important; color: #1A1A1A !important; }
+  body.printing-permit > *:not(#printPermitChecklist) { display: none !important; }
+  body.printing-permit #printPermitChecklist { display: block !important; width: 100%; font-family: var(--sans); font-size: 11pt; line-height: 1.4; color: #1A1A1A; }
+  .pc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1E4366; padding-bottom: 8pt; margin-bottom: 12pt; }
+  .pc-brand { font-size: 13pt; font-weight: 600; color: #1E4366; }
+  .pc-sub, .pc-date { font-size: 9pt; color: #4E4A44; }
+  .pc-title { font-size: 18pt; margin: 0 0 4pt; }
+  .pc-specs { margin: 0 0 12pt; color: #4E4A44; }
+  .pc-warning { border: 1.5pt solid #6E5420; border-left: 5pt solid #6E5420; background: #FBF6EA; padding: 8pt 10pt; margin: 0 0 14pt; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pc-warning strong { color: #6E5420; }
+  .pc-list { list-style: none; margin: 0; padding: 0; }
+  .pc-list li { display: grid; grid-template-columns: 16pt 1fr; gap: 8pt; padding: 7pt 0; border-bottom: 0.5pt solid #D5D3CD; break-inside: avoid; }
+  .pc-box { width: 13pt; height: 13pt; border: 1.25pt solid #4E4A44; border-radius: 2pt; margin-top: 2pt; }
+  .pc-list small { display: block; color: #4E4A44; font-size: 9.5pt; }
+  .pc-foot { margin-top: 14pt; font-size: 9pt; color: #5F5B54; }
+}
+
 </style>
 </head>
 <body>
@@ -3854,6 +4190,7 @@ input[type="checkbox"] { font-size: 16px; }
     <div class="subnav-inner" id="subnavInner">
       <a class="subnav-link active" href="#sec-overview">Overview</a>
       <a class="subnav-link" href="#sec-roadmap">Next Steps</a>
+      <a class="subnav-link" href="#sec-toolkit">Planning Toolkit</a>
       <a class="subnav-link" href="#sec-drawings">Drawings <span class="subnav-count" id="subnavCountDrawings">7</span></a>
       <a class="subnav-link" href="#sec-takeoff">Take-Off <span class="subnav-count" id="subnavCountMto">—</span></a>
       <a class="subnav-link" href="#sec-simpson">Simpson Hardware <span class="subnav-count" id="subnavCountSimp">6</span></a>
@@ -3921,6 +4258,23 @@ input[type="checkbox"] { font-size: 16px; }
 
     <div class="params-grid overview-params" id="paramsGrid" aria-label="Building parameters and OBC 2024 SB-1 climatic loads"></div>
     <p class="climate-note" id="climateNote">Climatic values: OBC 2024 SB-1 Table 2, Welland, ON.</p>
+
+    <div class="card dl-bar" id="quickDownloadBar" role="region" aria-labelledby="quickDownloadTitle">
+      <div class="dl-bar-copy">
+        <h2 class="dl-bar-title" id="quickDownloadTitle">Download your full plan set</h2>
+        <p class="dl-bar-note">Two separate files — a plain PDF and a plain CSV. No zip file, so each one opens with a single click.</p>
+      </div>
+      <div class="dl-bar-actions">
+        <a class="btn btn-dl-pdf" id="btnDownloadFullPdf" href="sheets/CAN-2430-Rev1-11x17.pdf" download="CAN-2430-Rev1-Concept-Pricing-Set-11x17.pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span>Download Full Drawing Set (PDF)</span>
+        </a>
+        <button type="button" class="btn btn-dl-csv" id="btnDownloadFullCsv">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span>Download Material Take-Off (CSV)</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <section id="sec-roadmap" class="section" aria-labelledby="roadmapHeading">
@@ -3996,6 +4350,104 @@ input[type="checkbox"] { font-size: 16px; }
           </li>
         </ul>
       </article>
+    </div>
+  </section>
+
+
+  <section id="sec-toolkit" class="section" aria-labelledby="toolkitHeading">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Plan Ahead With Confidence</p>
+        <h2 class="section-title" id="toolkitHeading">Homeowner Planning Toolkit</h2>
+        <p class="section-desc">Handy tools for getting builder quotes, planning your timeline, and preparing for your permit application.</p>
+      </div>
+    </div>
+    <div class="toolkit-stack">
+
+      <article class="card tk-card" id="quoteRequestCard" aria-labelledby="quoteRequestTitle">
+        <div class="tk-card-head">
+          <div class="tk-card-head-copy">
+            <h3 class="tk-card-title" id="quoteRequestTitle">Request Quotes from Builders &amp; Lumberyards</h3>
+            <p class="tk-card-sub">Copy a ready-to-send email with your building specs and a link to this Project Hub, then paste it into an email to each builder or lumberyard.</p>
+          </div>
+        </div>
+        <div class="quote-actions">
+          <button type="button" class="btn btn-dl-pdf" id="btnCopyQuoteEmail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span id="copyQuoteLabel">Copy Quote Request Email</span>
+          </button>
+          <p class="quote-status" id="quoteCopyStatus" role="status" aria-live="polite"></p>
+        </div>
+        <details class="quote-preview" id="quotePreview">
+          <summary>Preview message</summary>
+          <div class="quote-preview-body">
+            <p class="quote-preview-label">Subject</p>
+            <p class="quote-preview-subject" id="quotePreviewSubject"></p>
+            <p class="quote-preview-label">Message</p>
+            <pre class="quote-preview-text" id="quotePreviewBody"></pre>
+          </div>
+        </details>
+      </article>
+
+      <article class="card tk-card" id="timelineCard" aria-labelledby="timelineTitle">
+        <div class="tk-card-head">
+          <div class="tk-card-head-copy">
+            <h3 class="tk-card-title" id="timelineTitle">Sample Ontario Build Timeline</h3>
+            <p class="tk-card-sub">A typical order of milestones from concept to finished building.</p>
+          </div>
+        </div>
+        <ol class="timeline-list" id="timelineList">
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">1</span><div class="timeline-body"><p class="timeline-name">Concept &amp; Builder Quotes</p><p class="timeline-time">1–2 wks</p></div></li>
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">2</span><div class="timeline-body"><p class="timeline-name">Zoning &amp; Site Plan Check</p><p class="timeline-time">1–2 wks</p></div></li>
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">3</span><div class="timeline-body"><p class="timeline-name">Sealed Building Plans</p><p class="timeline-time">3–5 bus. days</p></div></li>
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">4</span><div class="timeline-body"><p class="timeline-name">Municipal Permit Review</p><p class="timeline-time">2–4 wks</p></div></li>
+          <li class="timeline-step is-early"><span class="timeline-num" aria-hidden="true">5</span><div class="timeline-body"><p class="timeline-name">Truss Lead Time</p><p class="timeline-time">3–6 wks</p><span class="timeline-flag">Order early!</span></div></li>
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">6</span><div class="timeline-body"><p class="timeline-name">Excavation &amp; Foundation</p><p class="timeline-time">1–2 wks</p></div></li>
+          <li class="timeline-step"><span class="timeline-num" aria-hidden="true">7</span><div class="timeline-body"><p class="timeline-name">Framing, Roof &amp; Finishes</p><p class="timeline-time">2–4 wks</p></div></li>
+        </ol>
+        <p class="timeline-caption">Typical lead-time ranges only — actual timing varies by municipality, season, and contractor. Some steps can overlap (for example, order trusses while your permit is under review).</p>
+      </article>
+
+      <div class="toolkit-two-col">
+        <article class="card tk-card" id="permitChecklistCard" aria-labelledby="permitChecklistTitle">
+          <div class="tk-card-head">
+            <div class="tk-card-head-copy">
+              <h3 class="tk-card-title" id="permitChecklistTitle">What to Submit for Permit</h3>
+              <p class="tk-card-sub">A printable checklist of the documents typically requested for an Ontario accessory building permit.</p>
+            </div>
+            <div class="tk-card-actions">
+              <button type="button" class="btn" id="btnPrintPermitChecklist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+                <span>Print Permit Checklist</span>
+              </button>
+            </div>
+          </div>
+          <div class="permit-warning" id="permitChecklistWarning" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E5420" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>Important:</strong> Permit submission requirements vary by town. Confirm the exact list of required documents, forms, and fees directly with your local municipality's building department before applying.</div>
+          </div>
+          <ul class="permit-check-list" id="permitCheckList"></ul>
+        </article>
+
+        <article class="card tk-card" id="builderQuestionsCard" aria-labelledby="builderQuestionsTitle">
+          <div class="tk-card-head">
+            <div class="tk-card-head-copy">
+              <h3 class="tk-card-title" id="builderQuestionsTitle">Questions to Ask Your Builder</h3>
+              <p class="tk-card-sub">Confirm these when comparing quotes so prices cover the same scope.</p>
+            </div>
+          </div>
+          <ol class="builder-q-list">
+            <li class="builder-q"><div><p class="builder-q-title">Excavation &amp; spoil haul-off</p><p class="builder-q-text">Is digging, gravel base, compaction, and hauling away excavated dirt included?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Who pulls the permit</p><p class="builder-q-text">Will the builder submit the permit application and schedule inspections, or is that on the homeowner?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Concrete spec &amp; winter/drainage prep</p><p class="builder-q-text">Does the quote match the footing/slab thickness, concrete strength (MPa), rebar, and weeping tile/backfill on the drawings?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Truss delivery &amp; crane</p><p class="builder-q-text">Are sealed truss drawings, delivery, and crane/boom truck time included in the framing price?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Hydro, trenching &amp; electrical</p><p class="builder-q-text">Is trenching from the house panel, sub-panel, and ESA permit included or quoted separately?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Final grading &amp; driveway tie-in</p><p class="builder-q-text">Who handles rough/final grading around the foundation and connecting to the existing driveway?</p></div></li>
+            <li class="builder-q"><div><p class="builder-q-title">Payment schedule &amp; allowances</p><p class="builder-q-text">What are the deposit/draw milestones, and are garage doors/windows/finishes fixed or allowances?</p></div></li>
+          </ol>
+        </article>
+      </div>
+
     </div>
   </section>
 
@@ -4212,6 +4664,7 @@ input[type="checkbox"] { font-size: 16px; }
 </div>
 
 <div id="printMtoSheet" aria-hidden="true"></div>
+<div id="printPermitChecklist" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span id="toastText"></span>
@@ -4425,7 +4878,7 @@ function renderOverview(p) {
   const modHref = "https://studio.canboro.com/?b=" + encodeURIComponent(p.cb2);
   ["btnModifyProject", "btnMobModify", "btnModifyHero"].forEach(id => { const el = $(id); if (el) el.href = modHref; });
   const pdf = sheetPdfPath(p.code), pdfName = sheetPdfName(p.code);
-  ["btnDownloadHeroPdf", "btnDownloadDrawingsPdf", "sheetLightboxDownload", "btnMobPdf"].forEach(id => {
+  ["btnDownloadHeroPdf", "btnDownloadDrawingsPdf", "sheetLightboxDownload", "btnMobPdf", "btnDownloadFullPdf"].forEach(id => {
     const a = $(id); if (a) { a.href = pdf; a.setAttribute("download", pdfName); }
   });
   $("heroCode").textContent = p.code;
@@ -5180,7 +5633,7 @@ function openAskDrawer() {
 }
 
 /* ==================== SCROLL SPY / SUBNAV ==================== */
-const NAV_IDS = ["sec-overview", "sec-roadmap", "sec-drawings", "sec-takeoff", "sec-simpson"];
+const NAV_IDS = ["sec-overview", "sec-roadmap", "sec-toolkit", "sec-drawings", "sec-takeoff", "sec-simpson"];
 function updateScrollSpy() {
   let active = NAV_IDS[0];
   const y = window.scrollY + 160;
@@ -5203,6 +5656,139 @@ function measureStickyHeights() {
 function openMobileMenu() { $("mobileMenuPopover").hidden = false; $("mobileMenuBackdrop").hidden = false; $("btnMobileMenu").setAttribute("aria-expanded", "true"); }
 function closeMobileMenu() { $("mobileMenuPopover").hidden = true; $("mobileMenuBackdrop").hidden = true; $("btnMobileMenu").setAttribute("aria-expanded", "false"); }
 
+
+/* ==================== PPS-16 HOMEOWNER PLANNING TOOLKIT ==================== */
+const PERMIT_SUBMIT_ITEMS = [
+  { t: "Engineer-sealed Building Plans", d: "Building drawings only (Canboro Engineer-Sealed Building Plans for Permit)." },
+  { t: "Site Plan", d: "Showing lot lines, setbacks, existing buildings, and proposed footprint." },
+  { t: "Sealed Roof Truss & Engineered Wood drawings", d: "Truss and LVL / I-Joist drawings from your supplier." },
+  { t: "Lot Grading / Drainage Plan", d: "Where required by your municipality." },
+  { t: "HVAC / Mechanical Design", d: "Where the building is heated or conditioned." },
+  { t: "Conservation Authority / Agency Clearance", d: "NPCA, NEC, or Health Unit / septic approval where applicable." },
+  { t: "Completed Municipal Building Permit Application & Permit Fee", d: "" },
+];
+const PERMIT_WARNING_TEXT = "Permit submission requirements vary by town. Confirm the exact list of required documents, forms, and fees directly with your local municipality's building department before applying.";
+const HUB_PUBLIC_BASE = "https://dashboard.canboro.com/";
+
+function hubShareUrl(p) { return HUB_PUBLIC_BASE + "?project=" + encodeURIComponent(p.code); }
+function foundationLabel(p) { return String(p.subtitle || "").split(" · ")[0].trim(); }
+function buildingTypeLabel(p) {
+  const t = p.title.replace(/^.*?\b(Detached|Pole|Floating|Attached|Garden|Workshop|Shop)\b/i, "$1");
+  return t === p.title ? p.title : t;
+}
+function quoteRequestEmail(p) {
+  const subject = "Quote Request — " + p.title + " (" + p.code + ")";
+  const body = [
+    "Hello,",
+    "",
+    "I am requesting a quote for the following building project. The drawings and preliminary material take-off are available on the Project Hub link below.",
+    "",
+    "Project: " + p.code,
+    "Building: " + p.title,
+    "Building type: " + buildingTypeLabel(p),
+    "Main size: " + p.params.W + "' × " + p.params.L + "'",
+    "Foundation: " + foundationLabel(p),
+    "Walls / roof: " + String(p.subtitle || "").split(" · ").slice(1).join(" · "),
+    "Openings: " + p.openingsSummary,
+    "Municipality: " + (p.municipality || "Welland, Ontario"),
+    "Drawing sheets: " + sheetRangeLabel(p.code) + " (Concept & Pricing Set, Rev 1)",
+    "",
+    "View the drawings, material take-off and hardware specs here:",
+    hubShareUrl(p),
+    "",
+    "Please let me know your price, what is included, and your earliest availability.",
+    "",
+    "Thank you,",
+  ].join("\n");
+  return { subject, body, full: "Subject: " + subject + "\n\n" + body };
+}
+function renderToolkit(p) {
+  $("permitCheckList").innerHTML = PERMIT_SUBMIT_ITEMS.map(it =>
+    '<li class="permit-check-item"><span class="permit-check-box" aria-hidden="true"></span><span>' + escapeHtml(it.t) + (it.d ? '<small>' + escapeHtml(it.d) + '</small>' : '') + '</span></li>'
+  ).join("");
+  const q = quoteRequestEmail(p);
+  $("quotePreviewSubject").innerHTML = escapeHtml(q.subject).replace(/ (?=\(|CAN-)/g, "&nbsp;").replace("CAN-", "CAN&#8209;").replace("Lean-To", "Lean&#8209;To");
+  $("quotePreviewBody").textContent = q.body;
+  $("quoteCopyStatus").textContent = "";
+  $("quoteCopyStatus").classList.remove("is-manual");
+  $("copyQuoteLabel").textContent = "Copy Quote Request Email";
+}
+function copyQuoteRequestEmail() {
+  const p = getProj();
+  const q = quoteRequestEmail(p);
+  const okMsg = "Copied! Paste into an email to your builder or lumberyard";
+  const status = $("quoteCopyStatus");
+  const succeed = () => {
+    status.classList.remove("is-manual");
+    status.textContent = okMsg;
+    $("copyQuoteLabel").textContent = "Copied!";
+    clearTimeout(copyQuoteRequestEmail._t);
+    copyQuoteRequestEmail._t = setTimeout(() => { $("copyQuoteLabel").textContent = "Copy Quote Request Email"; }, 3200);
+  };
+  const manual = () => {
+    $("quotePreview").open = true;
+    status.classList.add("is-manual");
+    status.textContent = "Couldn't copy automatically — the message is open below so you can select it and copy it.";
+    try {
+      const r = document.createRange(); r.selectNodeContents($("quotePreviewBody"));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch {}
+  };
+  window.__lastCopiedText = q.full;
+  const legacy = () => {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = q.full; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+    } catch { ok = false; }
+    if (ok) succeed(); else manual();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(q.full).then(succeed).catch(legacy);
+  } else legacy();
+}
+function downloadFullCsv(p) {
+  const entries = allRows(p);
+  const lines = [["Trade", "Item", "Spec", "Est. Qty", "Unit / Detail", "Verified Qty", "Notes", "Optional"].map(csvCell).join(",")];
+  entries.forEach(e => {
+    const q = estQty(e.row);
+    lines.push([e.sec.shortTitle, e.row.item, e.row.spec, q.main, q.unit, state.verified[e.row.id] || "", e.row.note || "", e.row.optional ? "Optional" : ""].map(csvCell).join(","));
+  });
+  const ct = concreteTotals(p);
+  if (ct.m3 !== null && entries.some(e => e.sec.key === "concrete")) lines.push(["Concrete", "TOTAL CONCRETE (excl. optional)", "", fmt(ct.m3, 1), "m³ (" + fmt(ct.yd3, 1) + " yd³)", "", "", ""].map(csvCell).join(","));
+  lines.push("");
+  lines.push([csvCell("Disclaimer"), csvCell(p.disclaimer)].join(","));
+  lines.push([csvCell("Note"), csvCell(JOIST_NOTE)].join(","));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = p.code + "-Preliminary-Material-Take-Off.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  window.__lastFullCsvName = a.download;
+  showToast("Material Take-Off CSV downloaded (all items)");
+}
+function buildPermitChecklistPrint(p) {
+  const today = new Date().toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
+  $("printPermitChecklist").innerHTML =
+    '<div class="pc-head"><div><div class="pc-brand">CANBORO · PLAN STUDIO</div><div class="pc-sub">Permit Submission Checklist · ' + escapeHtml(p.code) + ' · Concept &amp; Pricing Set Rev 1</div></div>' +
+    '<div class="pc-date">Printed ' + escapeHtml(today) + '</div></div>' +
+    '<h1 class="pc-title">What to Submit for Permit</h1>' +
+    '<p class="pc-specs">' + escapeHtml(p.title) + '<br>' + escapeHtml(p.subtitle) + '<br>' + escapeHtml(p.municipality || "Welland, Ontario") + '</p>' +
+    '<div class="pc-warning" id="printPermitWarning"><strong>Important:</strong> ' + escapeHtml(PERMIT_WARNING_TEXT) + '</div>' +
+    '<ul class="pc-list">' + PERMIT_SUBMIT_ITEMS.map(it => '<li><span class="pc-box"></span><span><strong>' + escapeHtml(it.t) + '</strong>' + (it.d ? '<small>' + escapeHtml(it.d) + '</small>' : '') + '</span></li>').join("") + '</ul>' +
+    '<p class="pc-foot">Canboro Creations Inc. · Welland, ON · 905-401-0192 · info@canboro.com · Concept &amp; Pricing Set — preliminary, not for permit or construction.</p>';
+}
+function printPermitChecklist() {
+  buildPermitChecklistPrint(getProj());
+  document.body.classList.add("printing-permit");
+  const done = () => { document.body.classList.remove("printing-permit"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  window.print();
+  setTimeout(done, 1500);
+}
+
 /* ==================== RENDER ALL ==================== */
 function renderAll() {
   const p = getProj();
@@ -5210,6 +5796,7 @@ function renderAll() {
   renderSwitcher();
   renderOverview(p);
   renderNextSteps(p);
+  renderToolkit(p);
   renderDrawings(p);
   $("disclaimerBox").innerHTML = "<strong>Preliminary Material Take-Off Disclaimer:</strong> " + escapeHtml(p.disclaimer);
   $("joistNote").innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E4366" stroke-width="2" aria-hidden="true" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><p class="callout-title">Engineered Wood — Supplier Design</p><p class="callout-body">' + escapeHtml(JOIST_NOTE) + '</p></div>';
@@ -5283,6 +5870,9 @@ $("mtoContainer").addEventListener("click", e => {
   }
 });
 $("btnDownloadCsv").addEventListener("click", () => downloadCsv(getProj()));
+$("btnDownloadFullCsv").addEventListener("click", () => downloadFullCsv(getProj()));
+$("btnCopyQuoteEmail").addEventListener("click", copyQuoteRequestEmail);
+$("btnPrintPermitChecklist").addEventListener("click", printPermitChecklist);
 $("btnPrintMto").addEventListener("click", printSelectedMto);
 $("btnCopySelected").addEventListener("click", () => { const p = getProj(); const x = exportEntries(p); copyText(buildPlainText(p, x.entries), x.partial ? "Selected take-off items copied" : "Take-off copied"); });
 $("btnCopySimpson").addEventListener("click", () => {
