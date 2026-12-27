@@ -5104,7 +5104,7 @@ function answerQuestion(qRaw) {
     return "This project uses the published OBC 2024 SB-1 Table 2 climatic values for Welland, ON: wind pressure q1/50 " + ol.q50 + " and q1/10 " + ol.q10 + ", ground snow Ss " + ol.Ss + ", associated rain Sr " + ol.Sr + ", and Part 9 roof snow " + ol.roofSnow + ". " + contact;
   }
   if (has("permit", "stamp", "seal", "upgrade", "city hall", "tier")) {
-    return "Permit Plans are a flat-price upgrade: Tier 1 $1,195 + HST, Tier 2 $1,695 + HST, Tier 3 $2,395 + HST. This project (" + p.code + ") is " + p.permitTier + " at " + price + " + HST. They include a full OBC 2024 structural review and P.Eng. seal, with a 3–5 business day turnaround after final details are confirmed. Your current Concept & Pricing Set is preliminary and not sealed. To order, use “Order Permit Plans” under Next Steps or email info@canboro.com.";
+    return "Permit Plans are a flat-price upgrade: Tier 1 $1,195 + HST (frost wall builds only), Tier 2 $1,695 + HST (pole barns and floating slabs require engineering and start at Tier 2), Tier 3 $2,395 + HST. This project (" + p.code + ") is " + p.permitTier + " at " + price + " + HST. They include a full OBC 2024 structural review and P.Eng. seal, with a 3–5 business day turnaround after final details are confirmed. Your current Concept & Pricing Set is preliminary and not sealed. To order, use “Order Permit Plans” under Next Steps or email info@canboro.com.";
   }
   if (has("truss")) {
     const t = findRows(p, /roof trusses/i)[0];
@@ -5135,7 +5135,7 @@ function answerQuestion(qRaw) {
     return JOIST_NOTE;
   }
   if (has("price", "cost", "how much is", "pricing")) {
-    return "Plan Studio pricing: Concept & Pricing Set $395 + HST; Project Pro add-on +$195 ($590 + HST total) adds the Preliminary Material Take-Off, this Project Dashboard and 1 Rev 2 building option; additional building options $125 + HST each. Permit Plans: $1,195 / $1,695 / $2,395 + HST by tier (this project: " + price + " + HST).";
+    return "Plan Studio pricing: Concept & Pricing Set $395 + HST; Project Pro add-on +$195 ($590 + HST total) adds the Preliminary Material Take-Off, this Project Dashboard and 1 Rev 2 building option; additional building options $125 + HST each. Permit Plans: $1,195 / $1,695 / $2,395 + HST by tier — Tier 1 is for frost wall builds only; pole barns and floating slabs require engineering and start at Tier 2 ($1,695 + HST) (this project: " + price + " + HST).";
   }
   if (has("rev 2", "rev2", "change", "modify", "revision")) {
     return "Project Pro includes 1 Rev 2 building option. Use “Modify Project” to open your design in the 3D configurator — your issued Rev 1 set stays unchanged. Additional building options (3rd+) are $125 + HST each.";
