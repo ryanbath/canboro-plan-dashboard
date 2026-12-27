@@ -4134,6 +4134,50 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
   .pc-foot { margin-top: 14pt; font-size: 9pt; color: #5F5B54; }
 }
 
+
+/* ==================== PPS-26 INTERACTIVE BUILDING VIEWER ==================== */
+.building-viewer {
+  margin-top: var(--sp-6);
+  overflow: hidden;
+  border-color: var(--gold-line);
+}
+.bv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-card);
+}
+@media (min-width: 768px) { .bv-head { padding: var(--sp-3) var(--sp-6); } }
+.bv-head-copy { min-width: 0; flex: 1 1 240px; }
+.bv-title {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  color: var(--ink);
+}
+.bv-hint {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-muted);
+}
+.bv-open { flex: 0 0 auto; text-decoration: none; white-space: nowrap; }
+.bv-frame-wrap { background: var(--bg-subtle); line-height: 0; }
+.bv-frame {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+  background: var(--bg-card);
+}
+@media (min-width: 768px) { .bv-frame { height: 460px; } }
+@media (min-width: 1600px) { .bv-frame { height: 540px; } }
+@media print { .building-viewer { display: none !important; } }
 </style>
 </head>
 <body>
@@ -4252,6 +4296,20 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 
       <div class="stats-strip" id="statsStrip" aria-label="Key Project Metrics"></div>
     </div>
+
+    <!-- PPS-26: Interactive Building Viewer (Plan Studio viewer mode; same in Owner and Shared Builder views, no pricing or notes) -->
+    <section class="card building-viewer" id="buildingViewer" aria-labelledby="buildingViewerTitle">
+      <div class="bv-head">
+        <div class="bv-head-copy">
+          <h2 class="bv-title" id="buildingViewerTitle">Interactive Building Viewer</h2>
+          <p class="bv-hint">Switch between Plan, Wall 1–4, and 3D 1–4 views</p>
+        </div>
+        <a class="btn bv-open" id="buildingViewerOpen" href="https://studio.canboro.com/?code=CB2-AgAweYpAApQ8kXHInZpbnlsIgBAgIigOQPFIjl4OCIDxSI5eDgiGhNMAAPM" target="_blank" rel="noopener noreferrer">Open in Plan Studio ↗</a>
+      </div>
+      <div class="bv-frame-wrap">
+        <iframe class="bv-frame" id="buildingViewerFrame" title="Interactive Building Viewer" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+      </div>
+    </section>
 
     <div class="params-grid overview-params" id="paramsGrid" aria-label="Building parameters and OBC 2024 SB-1 climatic loads"></div>
     <p class="climate-note" id="climateNote">Climatic values: OBC 2024 SB-1 Table 2, Welland, ON.</p>
@@ -4872,6 +4930,19 @@ function renderOverview(p) {
   const isImp = state.unit === "imperial";
   const modHref = "https://studio.canboro.com/?b=" + encodeURIComponent(p.cb2);
   ["btnModifyProject", "btnMobModify", "btnModifyHero"].forEach(id => { const el = $(id); if (el) el.href = modHref; });
+  // PPS-26: Interactive Building Viewer — loads this project's exact Plan Studio build code (cb2)
+  const bvCode = p.buildCode || p.cb2 || "";
+  const bvFrame = $("buildingViewerFrame"), bvOpen = $("buildingViewerOpen"), bvCard = $("buildingViewer");
+  if (bvCard) {
+    if (bvCode) {
+      bvCard.hidden = false;
+      const bvSrc = "https://studio.canboro.com/?viewer=1&code=" + encodeURIComponent(bvCode);
+      if (bvFrame && bvFrame.getAttribute("src") !== bvSrc) bvFrame.setAttribute("src", bvSrc);
+      if (bvOpen) bvOpen.href = "https://studio.canboro.com/?code=" + encodeURIComponent(bvCode);
+    } else {
+      bvCard.hidden = true;
+    }
+  }
   const pdf = sheetPdfPath(p.code), pdfName = sheetPdfName(p.code);
   ["btnDownloadHeroPdf", "btnDownloadDrawingsPdf", "sheetLightboxDownload", "btnMobPdf", "btnDownloadFullPdf"].forEach(id => {
     const a = $(id); if (a) { a.href = pdf; a.setAttribute("download", pdfName); }
