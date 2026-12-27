@@ -4178,6 +4178,68 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 @media (min-width: 768px) { .bv-frame { height: 460px; } }
 @media (min-width: 1600px) { .bv-frame { height: 540px; } }
 @media print { .building-viewer { display: none !important; } }
+
+
+/* ==================== PPS-29 HERO + VIEWER SIDE BY SIDE ==================== */
+.overview-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.overview-top > .building-viewer { margin-top: 0; }
+.overview-top > * { min-width: 0; }
+/* 3 geometry KPIs (Concrete Total lives in the Take-Off tab): 3 columns when the hero is full width */
+.stats-strip { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hero-card { container-type: inline-size; container-name: hero; }
+@media (min-width: 1100px) {
+  .overview-top {
+    grid-template-columns: minmax(460px, 42%) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .overview-top > .hero-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  /* controls follow the buttons; the KPI strip absorbs any spare height */
+  .overview-top .hero-top { display: contents; }
+  .overview-top .hero-copy { min-width: 0; }
+  .overview-top .hero-side {
+    margin-top: var(--sp-4);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--sp-3) var(--sp-6);
+    width: 100%;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--line);
+  }
+  .overview-top .demo-switch { align-items: flex-start; }
+  .overview-top .stats-strip { margin-top: var(--sp-4); }
+  /* KPI strip keeps its natural height, anchored at the bottom of the card */
+  .overview-top .stats-strip { margin-top: auto; }
+  .overview-top > .building-viewer { display: flex; flex-direction: column; }
+  .overview-top .bv-head { flex: 0 0 auto; padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
+  .overview-top .bv-frame-wrap { position: relative; flex: 1 1 auto; min-height: 560px; }
+  .overview-top .bv-frame { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 560px; }
+}
+/* Narrow hero (side-by-side left column under ~1600px viewport): KPIs become 3 clean full-width rows */
+@container hero (max-width: 600px) {
+  .stats-strip { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+  .stat-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "sub value";
+    align-items: center;
+    column-gap: var(--sp-4);
+    row-gap: 0;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .stat-label { grid-area: label; }
+  .stat-val { grid-area: value; text-align: right; white-space: nowrap; }
+  .stat-sub { grid-area: sub; }
+}
+
 </style>
 </head>
 <body>
@@ -4247,6 +4309,8 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 <main class="container" id="mainContent">
 
   <section id="sec-overview" class="anchor-top" aria-labelledby="projectTitle">
+    <!-- PPS-29: Project Hero + Interactive Building Viewer side by side on desktop (>= 1100px), stacked below -->
+    <div class="overview-top" id="overviewTop">
     <div class="card hero-card">
       <div class="hero-top">
         <div class="hero-copy">
@@ -4310,6 +4374,7 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
         <iframe class="bv-frame" id="buildingViewerFrame" title="Interactive Building Viewer" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
       </div>
     </section>
+    </div>
 
     <div class="params-grid overview-params" id="paramsGrid" aria-label="Building parameters and OBC 2024 SB-1 climatic loads"></div>
     <p class="climate-note" id="climateNote">Climatic values: OBC 2024 SB-1 Table 2, Welland, ON.</p>
@@ -4956,7 +5021,6 @@ function renderOverview(p) {
   $("incSheetRange").textContent = sheetRangeLabel(p.code);
 
   const pr = p.params;
-  const ct = concreteTotals(p);
   const leanTxt = pr.lean_sf > 0;
   $("statsStrip").innerHTML =
     '<div class="stat-box"><span class="stat-label">Gross Floor Area</span><span class="stat-val">' +
@@ -4971,8 +5035,7 @@ function renderOverview(p) {
       (isImp ? fmt0(pr.roof_total_sf) + " sq ft" : fmt(pr.roof_total_sf * M2_PER_SF, 1) + " m²") +
     '</span><span class="stat-sub">' +
       (isImp ? fmt(pr.roof_total_sf / 100, 1) + " squares" + (leanTxt ? " (incl. LT)" : "") : fmt(pr.roof_main_sf * M2_PER_SF, 1) + " main" + (leanTxt ? " + " + fmt(pr.roof_lean_sf * M2_PER_SF, 1) + " m² LT" : "") + " m²") +
-    '</span></div>' +
-    '<div class="stat-box"><span class="stat-label">Concrete Total (Prelim.)</span><span class="stat-val" id="heroConcVal">' + (ct.m3 !== null ? fmt(ct.m3, 1) + " m³" : "—") + '</span><span class="stat-sub" id="heroConcSub">' + (ct.yd3 !== null ? fmt(ct.yd3, 1) + " yd³ order · excl. optional" : "—") + '</span></div>';
+    '</span></div>';
 
   const area = (sf) => isImp ? fmt0(sf) + " sq ft" : fmt(sf * M2_PER_SF, 1) + " m²";
   const len = (ft) => isImp ? fmt(ft, 1) + " LF" : fmt(ft * M_PER_FT, 1) + " m";
