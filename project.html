@@ -4490,8 +4490,8 @@ function renderNextSteps(p) {
       actions: '<a class="btn btn-accent-outline" href="#sec-drawings">View Drawings</a><a class="btn" href="#sec-takeoff">View Material Take-Off</a>', next: true },
     { n: 2, title: "Explore a Rev 2 option if needed", desc: "Want to try a different size, doors, or finishes? Project Pro includes 1 Rev 2 building option. Use Modify Project to open your design in the 3D configurator — this issued set stays unchanged.",
       actions: '<a class="btn" href="' + escapeHtml("https://studio.canboro.com/?b=" + encodeURIComponent(p.cb2)) + '" target="_blank" rel="noopener noreferrer">Modify Project</a>' },
-    { n: 3, title: "Order Permit Plans when ready", desc: "When you are ready to apply for a building permit, P.Eng.-reviewed Permit Plans are prepared for your project at a flat tier price (" + escapeHtml(p.permitTier) + " for this project: " + price + " + HST).",
-      actions: '<a class="btn btn-primary" href="#permitExplainerContainer">See Permit Plans</a>' },
+    { n: 3, title: "Order Building Plans for Permit", desc: "When you are ready to apply for a building permit, P.Eng.-reviewed building plans for permit are prepared for your project at a flat tier price (" + escapeHtml(p.permitTier) + " for this project: " + price + " + HST).",
+      actions: '<a class="btn btn-primary" href="#permitExplainerContainer">See Building Plans</a>' },
   ];
   $("roadmapContainer").innerHTML =
     '<div class="roadmap-card">' +
