@@ -4413,6 +4413,19 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 @media (prefers-reduced-motion: reduce) {
   .sec-chevron svg, .mto-cat-chevron svg, .subnav-collapse-all svg, .mto-cat-toggle-all svg { transition: none; }
 }
+/* PPS-34: tight collapsed stack (12px) + gold rule under expanded section titles */
+.overview-details.is-collapsed + .section.is-collapsed,
+.section.is-collapsed + .section.is-collapsed { margin-top: var(--sp-3); }
+#sec-overview:has(> .overview-details.is-collapsed) + .section.is-collapsed { margin-top: var(--sp-3); }
+.section-header.sec-head > .section-desc {
+  flex: 1 0 100%;
+  width: 100%;
+  margin: var(--sp-2) 0 0;
+  padding-top: var(--sp-3);
+  border-top: 2px solid var(--gold-line);
+}
+.section.is-collapsed > .section-header.sec-head > .section-desc,
+.overview-details.is-collapsed > .section-header.sec-head > .section-desc { display: none; }
 @media print {
   .sec-body[hidden], .overview-body[hidden] { display: block !important; }
   .mto-trade-block.is-cat-collapsed .mto-table-wrap { display: block !important; }
@@ -4578,18 +4591,6 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
     </div>
   </section>
 
-  <section id="sec-roadmap" class="section" aria-labelledby="roadmapHeading">
-    <div class="section-header">
-      <div>
-        <p class="section-eyebrow">Guided Homeowner Roadmap</p>
-        <h2 class="section-title" id="roadmapHeading">Your Next Steps</h2>
-        <p class="section-desc">Everything in one calm order — tap any button to jump straight to that step.</p>
-      </div>
-    </div>
-    <div id="roadmapContainer"></div>
-    <div id="permitExplainerContainer" class="next-explainer"></div>
-  </section>
-
   <section id="sec-included" class="section" aria-labelledby="includedHeading">
     <div class="section-header">
       <div>
@@ -4654,6 +4655,18 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
     </div>
   </section>
 
+
+  <section id="sec-roadmap" class="section" aria-labelledby="roadmapHeading">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Guided Homeowner Roadmap</p>
+        <h2 class="section-title" id="roadmapHeading">Your Next Steps</h2>
+        <p class="section-desc">Everything in one calm order — tap any button to jump straight to that step.</p>
+      </div>
+    </div>
+    <div id="roadmapContainer"></div>
+    <div id="permitExplainerContainer" class="next-explainer"></div>
+  </section>
 
   <section id="sec-toolkit" class="section" aria-labelledby="toolkitHeading">
     <div class="section-header">
@@ -6578,13 +6591,17 @@ ensurePdfJs();
 
   function init() {
     setupOverviewDetails();
-    setupMainSection("sec-roadmap", "roadmap");
     setupMainSection("sec-included", "included");
+    setupMainSection("sec-roadmap", "roadmap");
     setupMainSection("sec-toolkit", "toolkit");
     setupMainSection("sec-drawings", "drawings");
     setupMainSection("sec-takeoff", "takeoff");
     setupMainSection("sec-simpson", "simpson");
     addSubnavToggle();
+    sections.forEach(s => {
+      const d = s.head.querySelector(".section-desc");
+      if (d && d.parentElement !== s.head) s.head.appendChild(d);
+    });
     addCatToggleBtn();
     wireCatClicks();
 
