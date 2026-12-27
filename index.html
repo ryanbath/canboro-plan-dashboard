@@ -4317,6 +4317,13 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 .overview-details .section-title { font-size: var(--fs-modal); }
 .sec-body[hidden], .overview-body[hidden] { display: none !important; }
 
+.sec-all-toggle-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: var(--sp-8);
+  margin-bottom: var(--sp-3);
+}
+.overview-details { margin-top: 0; }
 .subnav-collapse-all {
   flex: 0 0 auto;
   display: inline-flex;
@@ -4324,7 +4331,6 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
   gap: var(--sp-2);
   min-height: 44px;
   padding: 0 var(--sp-3);
-  margin-left: var(--sp-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
   background: var(--bg-card);
@@ -4341,15 +4347,7 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
 .subnav-collapse-all:focus-visible { outline: 2px solid #1B4F8A; outline-offset: 2px; }
 .subnav-collapse-all svg { transition: transform 0.18s ease; }
 .subnav-collapse-all[data-all-collapsed="true"] svg { transform: rotate(180deg); }
-.subnav-wrap { display: flex; align-items: center; }
-.subnav-wrap .subnav-inner { flex: 1 1 auto; min-width: 0; }
-.subnav-lbl-short { display: none; }
 @media (max-width: 767px) {
-  .subnav-wrap { flex-wrap: wrap; padding-bottom: var(--sp-2); }
-  .subnav-wrap .subnav-inner { flex: 1 1 100%; }
-  .subnav-collapse-all { margin: 0 var(--sp-4) 0 auto; }
-  .subnav-lbl-full { display: none; }
-  .subnav-lbl-short { display: inline; }
   .subnav-collapse-all { padding: 0 var(--sp-3); }
   .section.is-collapsed > .section-header.sec-head,
   .overview-details.is-collapsed > .section-header.sec-head { padding: var(--sp-3); }
@@ -4419,6 +4417,9 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
   .sec-body[hidden], .overview-body[hidden] { display: block !important; }
   .mto-trade-block.is-cat-collapsed .mto-table-wrap { display: block !important; }
   .sec-chevron, .mto-cat-chevron, .subnav-collapse-all, .mto-cat-toggle-all { display: none !important; }
+}
+@media (max-width: 767px) {
+  .sec-all-toggle-row { margin-top: var(--sp-6); margin-bottom: var(--sp-3); }
 }
 </style>
 </head>
@@ -6280,7 +6281,7 @@ ensurePdfJs();
       const hit = e.target.closest(INTERACTIVE);
       if (hit && hit !== toggle && head.contains(hit)) return;
       if (window.getSelection && String(window.getSelection()).length > 0) return;
-      setSectionCollapsed(key, toggle.getAttribute("aria-expanded") === "true");
+      toggleSectionAccordion(key);
     });
   }
 
@@ -6348,7 +6349,6 @@ ensurePdfJs();
     const full = allCollapsed ? "Expand all sections" : "Collapse all sections";
     const short = allCollapsed ? "Expand all" : "Collapse all";
     b.querySelector(".subnav-lbl-full").textContent = full;
-    b.querySelector(".subnav-lbl-short").textContent = short;
     b.setAttribute("aria-label", full);
   }
 
@@ -6356,11 +6356,33 @@ ensurePdfJs();
     sections.forEach(s => setSectionCollapsed(s.key, collapsed));
   }
 
+  // PPS-34b accordion: opening one section closes all the others.
+  function toggleSectionAccordion(key) {
+    const s = findSection(key);
+    if (!s) return;
+    if (isCollapsed(s)) openOnlySection(key);
+    else setSectionCollapsed(key, true);
+  }
+  function openOnlySection(key) {
+    sections.forEach(o => setSectionCollapsed(o.key, o.key !== key));
+  }
+
+  function sectionForTarget(el) {
+    if (!el) return null;
+    return sections.find(s => s.wrap === el || s.wrap.contains(el) || s.body.contains(el)) || null;
+  }
+  function resolveHashTarget(id) {
+    if (!id) return null;
+    let el = document.getElementById(id);
+    if (!el) el = document.getElementById("sec-" + id); // short aliases such as #takeoff
+    return el;
+  }
+  // Opens the section holding el (collapsing the others). Returns true if el is inside a collapsible section.
   function expandForTarget(el) {
-    if (!el) return;
-    sections.forEach(s => {
-      if ((s.wrap === el || s.wrap.contains(el) || s.body.contains(el)) && isCollapsed(s)) setSectionCollapsed(s.key, false);
-    });
+    const s = sectionForTarget(el);
+    if (!s) return false;
+    openOnlySection(s.key);
+    return true;
   }
 
   function updateBadges() {
@@ -6383,15 +6405,18 @@ ensurePdfJs();
   }
 
   function addSubnavToggle() {
-    const wrap = document.querySelector("#subnavBar .subnav-wrap");
-    if (!wrap || document.getElementById("btnToggleAllSections")) return;
+    const first = document.getElementById("sec-params");
+    if (!first || document.getElementById("btnToggleAllSections")) return;
+    const row = document.createElement("div");
+    row.className = "sec-all-toggle-row";
+    row.id = "secAllToggleRow";
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "subnav-collapse-all";
+    b.className = "subnav-collapse-all sec-all-toggle";
     b.id = "btnToggleAllSections";
-    b.innerHTML = CHEV_ALL + '<span class="subnav-lbl-full">Collapse all sections</span><span class="subnav-lbl-short" aria-hidden="true">Collapse all</span>';
-    const fade = document.getElementById("subnavFadeRight");
-    wrap.insertBefore(b, fade || null);
+    b.innerHTML = CHEV_ALL + '<span class="subnav-lbl-full">Expand all sections</span>';
+    row.appendChild(b);
+    first.parentElement.insertBefore(row, first);
     b.addEventListener("click", () => {
       const allCollapsed = sections.every(isCollapsed);
       setAllSections(!allCollapsed);
@@ -6399,7 +6424,10 @@ ensurePdfJs();
   }
 
   /* ---------- Take-Off categories ---------- */
-  const collapsedCats = new Set();
+  // PPS-34b: categories start collapsed; accordion keeps at most one open unless "Expand All" was chosen.
+    let catsExpandAll = false;
+  let catFilterWasActive = false;
+  const filterClosedCats = new Set(); // categories the user closed while a search/filter is active
 
   function catKey(block, idx) {
     return block.dataset.tradeBlock || (block.querySelector(".mto-trade-title") ? "sorted" : "g" + idx);
@@ -6411,6 +6439,12 @@ ensurePdfJs();
   }
 
   function applyCatState() {
+    const nowForced = filterActive();
+    if (catFilterWasActive && !nowForced) { // search/filter cleared -> back to all collapsed
+      openCatSet = new Set(); catsExpandAll = false;
+    }
+    if (nowForced && !catFilterWasActive) filterClosedCats.clear();
+    catFilterWasActive = nowForced;
     const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
     const forced = filterActive();
     let collapsedCount = 0;
@@ -6441,7 +6475,9 @@ ensurePdfJs();
         const count = head.querySelector(".mto-trade-count");
         if (count) count.classList.add("mto-cat-count-pill");
       }
-      const collapsed = !forced && collapsedCats.has(key);
+      let collapsed;
+      if (forced) collapsed = filterClosedCats.has(key);
+      else collapsed = !(catsExpandAll || openCatSet.has(key));
       if (collapsed) collapsedCount++;
       block.classList.toggle("is-cat-collapsed", collapsed);
       const t = head.querySelector(".mto-cat-toggle");
@@ -6460,14 +6496,40 @@ ensurePdfJs();
     b.disabled = total === 0;
   }
 
-  function setCatCollapsed(block, collapsed) {
-    const key = block.dataset.catKey;
-    if (collapsed) collapsedCats.add(key); else collapsedCats.delete(key);
-    block.classList.toggle("is-cat-collapsed", collapsed);
-    const t = block.querySelector(".mto-cat-toggle");
+  function paintCat(bl, collapsed) {
+    bl.classList.toggle("is-cat-collapsed", collapsed);
+    const t = bl.querySelector(".mto-cat-toggle");
     if (t) t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  }
+  function refreshCatAllBtn() {
     const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
     updateCatAllBtn(blocks.length, blocks.filter(b => b.classList.contains("is-cat-collapsed")).length);
+  }
+
+  // Open-set model: empty = all collapsed; one key = accordion; several = after "Expand All" minus closed ones.
+  let openCatSet = new Set();
+
+  function setCatCollapsed(block, collapsed) {
+    const key = block.dataset.catKey;
+    const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
+    if (filterActive()) {
+      if (collapsed) filterClosedCats.add(key); else filterClosedCats.delete(key);
+      paintCat(block, collapsed);
+    } else if (collapsed) {
+      if (catsExpandAll) {
+        catsExpandAll = false;
+        openCatSet = new Set(blocks.map(bl => bl.dataset.catKey).filter(k => k !== key));
+      } else {
+        openCatSet.delete(key);
+      }
+      paintCat(block, true);
+    } else {
+      // accordion: open this one, close the others
+      catsExpandAll = false;
+      openCatSet = new Set([key]);
+      blocks.forEach(bl => paintCat(bl, bl !== block));
+    }
+    refreshCatAllBtn();
   }
 
   function addCatToggleBtn() {
@@ -6477,13 +6539,17 @@ ensurePdfJs();
     b.type = "button";
     b.className = "btn btn-quiet mto-cat-toggle-all";
     b.id = "btnToggleMtoCats";
-    b.innerHTML = CHEV_ALL + '<span>Collapse Categories</span>';
+    b.innerHTML = CHEV_ALL + '<span>Expand All</span>';
     bar.appendChild(b);
     b.addEventListener("click", () => {
       const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
       const allCollapsed = blocks.length > 0 && blocks.every(bl => bl.classList.contains("is-cat-collapsed"));
-      if (allCollapsed) collapsedCats.clear();
-      else blocks.forEach(bl => collapsedCats.add(bl.dataset.catKey));
+      openCatSet = new Set();
+      catsExpandAll = allCollapsed;
+      if (filterActive()) {
+        filterClosedCats.clear();
+        if (!allCollapsed) blocks.forEach(bl => filterClosedCats.add(bl.dataset.catKey));
+      }
       // Expanding/collapsing all is an explicit choice; honour it even while a search is active.
       blocks.forEach(bl => {
         const c = !allCollapsed;
@@ -6536,25 +6602,31 @@ ensurePdfJs();
     updateAllSectionsBtn();
 
     // Quick-nav / in-page anchor clicks expand a collapsed target section before scrolling.
+    // Start with every section collapsed (hero + viewer stay visible).
+    setAllSections(true);
+
+    // Quick-nav / in-page anchor clicks open the target section, collapse the others, then scroll to it.
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       const id = a.getAttribute("href").slice(1);
       if (!id) return;
-      const target = document.getElementById(id);
+      const target = resolveHashTarget(id);
       if (!target) return;
-      const wasCollapsed = sections.some(s => (s.wrap === target || s.wrap.contains(target)) && isCollapsed(s));
-      if (!wasCollapsed) return;
-      expandForTarget(target);
+      const inSection = expandForTarget(target);
+      if (!inSection && target.id === id) return; // plain anchor outside collapsible sections: native behaviour
       e.preventDefault();
       if (history.replaceState) history.replaceState(null, "", "#" + id);
-      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      requestAnimationFrame(() => requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "smooth" })));
     }, true);
     window.addEventListener("hashchange", () => {
-      const id = location.hash.slice(1);
-      if (id) expandForTarget(document.getElementById(id));
+      const target = resolveHashTarget(location.hash.slice(1));
+      if (target && expandForTarget(target)) requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "smooth" }));
     });
-    if (location.hash.length > 1) expandForTarget(document.getElementById(location.hash.slice(1)));
+    if (location.hash.length > 1) {
+      const target = resolveHashTarget(location.hash.slice(1));
+      if (target && expandForTarget(target)) setTimeout(() => target.scrollIntoView({ block: "start" }), 60);
+    }
 
     if (typeof measureStickyHeights === "function") measureStickyHeights();
     if (typeof updateSubnavCue === "function") updateSubnavCue();
