@@ -95,13 +95,10 @@ strong, b { font-weight: 600; }
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: calc(1840px + 2 * clamp(16px, 2.2vw, 36px)); /* PPS-21: 1840px content cap + fluid gutters */
   margin: 0 auto;
-  padding-left: var(--sp-4);
-  padding-right: var(--sp-4);
-}
-@media (min-width: 1024px) {
-  .container { padding-left: var(--sp-6); padding-right: var(--sp-6); }
+  padding-left: clamp(16px, 2.2vw, 36px);
+  padding-right: clamp(16px, 2.2vw, 36px);
 }
 
 .sr-only {
@@ -3649,11 +3646,11 @@ tr.qb-row-selected > td, .mto-card.qb-row-selected { box-shadow: inset 3px 0 0 v
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   background: var(--bg-card); border-top: 1px solid var(--line);
   box-shadow: 0 -4px 12px rgba(26, 26, 26, 0.08);
-  padding: var(--sp-2) var(--sp-4);
+  padding: var(--sp-2) clamp(16px, 2.2vw, 36px);
   padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
 }
 .qb-selbar[hidden] { display: none; }
-.qb-selbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.qb-selbar-inner { max-width: 1840px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
 .qb-selbar-count { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--ink); }
 .qb-selbar-actions { display: flex; gap: var(--sp-2); flex: 1 1 auto; justify-content: flex-end; }
 .qb-selbar .btn { min-height: 44px; }
