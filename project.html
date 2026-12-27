@@ -4240,6 +4240,186 @@ details.quote-preview > summary:hover { background: var(--bg-subtle); }
   .stat-sub { grid-area: sub; }
 }
 
+
+/* ==================== PPS-34: COLLAPSIBLE SECTIONS & TAKE-OFF CATEGORIES ==================== */
+.sec-collapse-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--r-control);
+}
+.sec-collapse-toggle:focus-visible { outline: 2px solid #1B4F8A; outline-offset: 2px; }
+.sec-head-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.sec-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.sec-chevron {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  color: var(--accent);
+  background: var(--bg-subtle);
+  transition: background-color 0.15s ease;
+}
+.sec-chevron svg { transition: transform 0.18s ease; }
+.sec-collapse-toggle[aria-expanded="true"] .sec-chevron svg { transform: rotate(0deg); }
+.sec-collapse-toggle[aria-expanded="false"] .sec-chevron svg { transform: rotate(-90deg); }
+.section-header.sec-head { cursor: pointer; border-radius: var(--r-card); }
+.section-header.sec-head:hover .sec-chevron { background: var(--accent-soft); }
+.section-header.sec-head:hover .sec-collapse-toggle .section-title { color: var(--accent); }
+.sec-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary);
+  font-family: var(--sans, inherit);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.section.is-collapsed > .section-header.sec-head,
+.overview-details.is-collapsed > .section-header.sec-head {
+  margin-bottom: 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  align-items: center;
+}
+.section.is-collapsed > .section-header.sec-head:hover,
+.overview-details.is-collapsed > .section-header.sec-head:hover { border-color: var(--line-strong); }
+.section.is-collapsed > .section-header.sec-head .section-desc,
+.overview-details.is-collapsed > .section-header.sec-head .section-desc { display: none; }
+.section.is-collapsed > .section-header.sec-head .header-actions { display: none; }
+.overview-details { margin-top: var(--sp-6); }
+.overview-details > .section-header.sec-head { margin-bottom: var(--sp-4); }
+.overview-details .overview-params { margin-top: 0; }
+.overview-details .section-title { font-size: var(--fs-modal); }
+.sec-body[hidden], .overview-body[hidden] { display: none !important; }
+
+.subnav-collapse-all {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  margin-left: var(--sp-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-card);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.subnav-collapse-all:hover { background: var(--accent-soft); border-color: var(--accent); }
+.subnav-collapse-all:focus-visible { outline: 2px solid #1B4F8A; outline-offset: 2px; }
+.subnav-collapse-all svg { transition: transform 0.18s ease; }
+.subnav-collapse-all[data-all-collapsed="true"] svg { transform: rotate(180deg); }
+.subnav-wrap { display: flex; align-items: center; }
+.subnav-wrap .subnav-inner { flex: 1 1 auto; min-width: 0; }
+.subnav-lbl-short { display: none; }
+@media (max-width: 767px) {
+  .subnav-wrap { flex-wrap: wrap; padding-bottom: var(--sp-2); }
+  .subnav-wrap .subnav-inner { flex: 1 1 100%; }
+  .subnav-collapse-all { margin: 0 var(--sp-4) 0 auto; }
+  .subnav-lbl-full { display: none; }
+  .subnav-lbl-short { display: inline; }
+  .subnav-collapse-all { padding: 0 var(--sp-3); }
+  .section.is-collapsed > .section-header.sec-head,
+  .overview-details.is-collapsed > .section-header.sec-head { padding: var(--sp-3); }
+}
+
+/* Take-Off categories */
+.mto-trade-head.mto-cat-head { cursor: pointer; min-height: 44px; padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
+.mto-cat-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  min-width: 0;
+  border-radius: var(--r-control);
+}
+.mto-cat-toggle:focus-visible { outline: 2px solid #1B4F8A; outline-offset: 2px; }
+.mto-cat-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  color: var(--accent);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+.mto-cat-chevron svg { transition: transform 0.18s ease; }
+.mto-cat-toggle[aria-expanded="false"] .mto-cat-chevron svg { transform: rotate(-90deg); }
+.mto-cat-head:hover .mto-cat-chevron { background: var(--accent-soft); border-color: var(--gold-line); }
+.mto-cat-head:hover .mto-trade-title { color: var(--accent); }
+.mto-trade-block.is-cat-collapsed .mto-trade-head { border-bottom-color: transparent; }
+.mto-trade-block.is-cat-collapsed .mto-table-wrap,
+.mto-trade-block.is-cat-collapsed .mto-cards { display: none !important; }
+.mto-cat-count-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mto-cat-toggle-all { white-space: nowrap; }
+.mto-cat-toggle-all svg { transition: transform 0.18s ease; }
+.mto-cat-toggle-all[data-all-collapsed="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .sec-chevron svg, .mto-cat-chevron svg, .subnav-collapse-all svg, .mto-cat-toggle-all svg { transition: none; }
+}
+@media print {
+  .sec-body[hidden], .overview-body[hidden] { display: block !important; }
+  .mto-trade-block.is-cat-collapsed .mto-table-wrap { display: block !important; }
+  .sec-chevron, .mto-cat-chevron, .subnav-collapse-all, .mto-cat-toggle-all { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -6052,6 +6232,337 @@ window.addEventListener("resize", () => {
 renderAll();
 ensurePdfJs();
 
+</script>
+<script>
+/* ==================== PPS-34: COLLAPSIBLE SECTIONS & TAKE-OFF CATEGORIES ==================== */
+(function () {
+  const CHEV_SEC = '<span class="sec-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+  const CHEV_CAT = '<span class="mto-cat-chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+  const CHEV_ALL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13l5 5 5-5"/><path d="M7 6l5 5 5-5"/></svg>';
+  const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"]';
+
+  // key -> { wrap, head, toggle, body, badge }
+  const sections = [];
+
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  function makeToggle(key, headingEl, bodyId) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sec-collapse-toggle";
+    btn.id = "secToggle-" + key;
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-controls", bodyId);
+    btn.dataset.secToggle = key;
+    btn.insertAdjacentHTML("afterbegin", CHEV_SEC);
+    const text = document.createElement("span");
+    text.className = "sec-head-text";
+    const eyebrow = headingEl.parentElement.querySelector(":scope > .section-eyebrow");
+    const desc = headingEl.parentElement.querySelector(":scope > .section-desc");
+    if (eyebrow) text.appendChild(eyebrow);
+    const row = document.createElement("span");
+    row.className = "sec-title-row";
+    while (headingEl.firstChild) row.appendChild(headingEl.firstChild);
+    const badge = document.createElement("span");
+    badge.className = "sec-summary-badge";
+    badge.id = "secBadge-" + key;
+    row.appendChild(badge);
+    text.appendChild(row);
+    if (desc) text.appendChild(desc);
+    btn.appendChild(text);
+    headingEl.appendChild(btn);
+    return { btn, badge };
+  }
+
+  function wireHead(wrap, head, toggle, key) {
+    head.classList.add("sec-head");
+    head.addEventListener("click", (e) => {
+      const hit = e.target.closest(INTERACTIVE);
+      if (hit && hit !== toggle && head.contains(hit)) return;
+      if (window.getSelection && String(window.getSelection()).length > 0) return;
+      setSectionCollapsed(key, toggle.getAttribute("aria-expanded") === "true");
+    });
+  }
+
+  function setupMainSection(id, key) {
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    const head = sec.querySelector(":scope > .section-header");
+    if (!head) return;
+    const headingEl = head.querySelector(".section-title");
+    const body = document.createElement("div");
+    body.className = "sec-body";
+    body.id = id + "-body";
+    let n = head.nextSibling;
+    while (n) { const next = n.nextSibling; body.appendChild(n); n = next; }
+    sec.appendChild(body);
+    const { btn, badge } = makeToggle(key, headingEl, body.id);
+    wireHead(sec, head, btn, key);
+    sections.push({ key, wrap: sec, head, toggle: btn, body, badge });
+  }
+
+  function setupOverviewDetails() {
+    const ov = document.getElementById("sec-overview");
+    const params = document.getElementById("paramsGrid");
+    if (!ov || !params) return;
+    const wrap = document.createElement("div");
+    wrap.className = "overview-details";
+    wrap.id = "sec-params";
+    const head = document.createElement("div");
+    head.className = "section-header";
+    head.innerHTML = '<div><p class="section-eyebrow">Project Data</p><h2 class="section-title" id="paramsHeading">Building Parameters &amp; Downloads</h2>' +
+      '<p class="section-desc">Dimensions, floor and roof areas, OBC 2024 SB-1 climatic loads, and your full plan set downloads.</p></div>';
+    const body = document.createElement("div");
+    body.className = "overview-body";
+    body.id = "sec-params-body";
+    ov.insertBefore(wrap, params);
+    wrap.appendChild(head);
+    wrap.appendChild(body);
+    let n = wrap.nextSibling;
+    while (n) { const next = n.nextSibling; body.appendChild(n); n = next; }
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-labelledby", "paramsHeading");
+    const { btn, badge } = makeToggle("params", head.querySelector(".section-title"), body.id);
+    wireHead(wrap, head, btn, "params");
+    sections.push({ key: "params", wrap, head, toggle: btn, body, badge });
+  }
+
+  function findSection(key) { return sections.find(s => s.key === key); }
+
+  function setSectionCollapsed(key, collapsed) {
+    const s = findSection(key);
+    if (!s) return;
+    s.toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    s.body.hidden = !!collapsed;
+    s.wrap.classList.toggle("is-collapsed", !!collapsed);
+    updateAllSectionsBtn();
+  }
+  function isCollapsed(s) { return s.toggle.getAttribute("aria-expanded") === "false"; }
+
+  function updateAllSectionsBtn() {
+    const b = document.getElementById("btnToggleAllSections");
+    if (!b) return;
+    const allCollapsed = sections.length > 0 && sections.every(isCollapsed);
+    b.dataset.allCollapsed = allCollapsed ? "true" : "false";
+    b.setAttribute("aria-expanded", allCollapsed ? "false" : "true");
+    const full = allCollapsed ? "Expand all sections" : "Collapse all sections";
+    const short = allCollapsed ? "Expand all" : "Collapse all";
+    b.querySelector(".subnav-lbl-full").textContent = full;
+    b.querySelector(".subnav-lbl-short").textContent = short;
+    b.setAttribute("aria-label", full);
+  }
+
+  function setAllSections(collapsed) {
+    sections.forEach(s => setSectionCollapsed(s.key, collapsed));
+  }
+
+  function expandForTarget(el) {
+    if (!el) return;
+    sections.forEach(s => {
+      if ((s.wrap === el || s.wrap.contains(el) || s.body.contains(el)) && isCollapsed(s)) setSectionCollapsed(s.key, false);
+    });
+  }
+
+  function updateBadges() {
+    const set = (key, txt) => { const s = findSection(key); if (s && txt) s.badge.textContent = txt; };
+    const p = (typeof getProj === "function") ? getProj() : null;
+    set("params", plural(document.querySelectorAll("#paramsGrid > *").length || 3, "group", "groups") + " + downloads");
+    const steps = document.querySelectorAll("#roadmapContainer .roadmap-step").length;
+    set("roadmap", steps ? plural(steps, "step", "steps") : "3 steps");
+    const lists = document.querySelectorAll("#includedCard .inc-card").length;
+    set("included", plural(lists || 2, "list", "lists"));
+    const guides = document.querySelectorAll("#sec-toolkit .tk-card").length;
+    set("toolkit", plural(guides || 4, "guide", "guides"));
+    const sheets = document.querySelectorAll("#sheetGallery > *").length;
+    set("drawings", sheets ? plural(sheets, "sheet", "sheets") : (document.getElementById("drawingsSheetCountPill") || {}).textContent);
+    let items = 0;
+    try { items = allRows(p).length; } catch (e) { items = document.querySelectorAll("#mtoContainer [data-row-id]").length; }
+    set("takeoff", plural(items, "item", "items"));
+    const cards = document.querySelectorAll("#simpsonGrid > *").length;
+    set("simpson", plural(cards, "card", "cards"));
+  }
+
+  function addSubnavToggle() {
+    const wrap = document.querySelector("#subnavBar .subnav-wrap");
+    if (!wrap || document.getElementById("btnToggleAllSections")) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "subnav-collapse-all";
+    b.id = "btnToggleAllSections";
+    b.innerHTML = CHEV_ALL + '<span class="subnav-lbl-full">Collapse all sections</span><span class="subnav-lbl-short" aria-hidden="true">Collapse all</span>';
+    const fade = document.getElementById("subnavFadeRight");
+    wrap.insertBefore(b, fade || null);
+    b.addEventListener("click", () => {
+      const allCollapsed = sections.every(isCollapsed);
+      setAllSections(!allCollapsed);
+    });
+  }
+
+  /* ---------- Take-Off categories ---------- */
+  const collapsedCats = new Set();
+
+  function catKey(block, idx) {
+    return block.dataset.tradeBlock || (block.querySelector(".mto-trade-title") ? "sorted" : "g" + idx);
+  }
+
+  function filterActive() {
+    const s = (state && state.search ? String(state.search).trim() : "");
+    return !!s || (state && state.tradeFilter && state.tradeFilter !== "all");
+  }
+
+  function applyCatState() {
+    const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
+    const forced = filterActive();
+    let collapsedCount = 0;
+    blocks.forEach((block, idx) => {
+      const head = block.querySelector(":scope > .mto-trade-head");
+      if (!head) return;
+      const key = catKey(block, idx);
+      block.dataset.catKey = key;
+      let body = block.querySelector(":scope > .mto-cat-body");
+      if (!body) {
+        body = document.createElement("div");
+        body.className = "mto-cat-body";
+        let n = head.nextSibling;
+        while (n) { const next = n.nextSibling; body.appendChild(n); n = next; }
+        block.appendChild(body);
+      }
+      body.id = "mtoCatBody-" + key;
+      if (!head.querySelector(".mto-cat-toggle")) {
+        head.classList.add("mto-cat-head");
+        const title = head.querySelector(".mto-trade-title");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mto-cat-toggle";
+        btn.dataset.catToggle = key;
+        btn.setAttribute("aria-controls", body.id);
+        btn.insertAdjacentHTML("afterbegin", CHEV_CAT);
+        if (title) { title.parentElement.insertBefore(btn, title); btn.appendChild(title); }
+        const count = head.querySelector(".mto-trade-count");
+        if (count) count.classList.add("mto-cat-count-pill");
+      }
+      const collapsed = !forced && collapsedCats.has(key);
+      if (collapsed) collapsedCount++;
+      block.classList.toggle("is-cat-collapsed", collapsed);
+      const t = head.querySelector(".mto-cat-toggle");
+      if (t) t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    });
+    updateCatAllBtn(blocks.length, collapsedCount);
+  }
+
+  function updateCatAllBtn(total, collapsedCount) {
+    const b = document.getElementById("btnToggleMtoCats");
+    if (!b) return;
+    const allCollapsed = total > 0 && collapsedCount === total;
+    b.dataset.allCollapsed = allCollapsed ? "true" : "false";
+    b.setAttribute("aria-expanded", allCollapsed ? "false" : "true");
+    b.querySelector("span").textContent = allCollapsed ? "Expand All" : "Collapse Categories";
+    b.disabled = total === 0;
+  }
+
+  function setCatCollapsed(block, collapsed) {
+    const key = block.dataset.catKey;
+    if (collapsed) collapsedCats.add(key); else collapsedCats.delete(key);
+    block.classList.toggle("is-cat-collapsed", collapsed);
+    const t = block.querySelector(".mto-cat-toggle");
+    if (t) t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
+    updateCatAllBtn(blocks.length, blocks.filter(b => b.classList.contains("is-cat-collapsed")).length);
+  }
+
+  function addCatToggleBtn() {
+    const bar = document.querySelector("#sec-takeoff .mto-select-actions");
+    if (!bar || document.getElementById("btnToggleMtoCats")) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-quiet mto-cat-toggle-all";
+    b.id = "btnToggleMtoCats";
+    b.innerHTML = CHEV_ALL + '<span>Collapse Categories</span>';
+    bar.appendChild(b);
+    b.addEventListener("click", () => {
+      const blocks = Array.from(document.querySelectorAll("#mtoContainer .mto-trade-block"));
+      const allCollapsed = blocks.length > 0 && blocks.every(bl => bl.classList.contains("is-cat-collapsed"));
+      if (allCollapsed) collapsedCats.clear();
+      else blocks.forEach(bl => collapsedCats.add(bl.dataset.catKey));
+      // Expanding/collapsing all is an explicit choice; honour it even while a search is active.
+      blocks.forEach(bl => {
+        const c = !allCollapsed;
+        bl.classList.toggle("is-cat-collapsed", c);
+        const t = bl.querySelector(".mto-cat-toggle");
+        if (t) t.setAttribute("aria-expanded", c ? "false" : "true");
+      });
+      updateCatAllBtn(blocks.length, allCollapsed ? 0 : blocks.length);
+    });
+  }
+
+  function wireCatClicks() {
+    const c = document.getElementById("mtoContainer");
+    if (!c) return;
+    c.addEventListener("click", (e) => {
+      const head = e.target.closest(".mto-trade-head.mto-cat-head");
+      if (!head || !c.contains(head)) return;
+      const toggle = head.querySelector(".mto-cat-toggle");
+      const hit = e.target.closest(INTERACTIVE);
+      if (hit && hit !== toggle && head.contains(hit)) return;
+      if (window.getSelection && String(window.getSelection()).length > 0) return;
+      const block = head.closest(".mto-trade-block");
+      setCatCollapsed(block, !block.classList.contains("is-cat-collapsed"));
+    });
+  }
+
+  function init() {
+    setupOverviewDetails();
+    setupMainSection("sec-roadmap", "roadmap");
+    setupMainSection("sec-included", "included");
+    setupMainSection("sec-toolkit", "toolkit");
+    setupMainSection("sec-drawings", "drawings");
+    setupMainSection("sec-takeoff", "takeoff");
+    setupMainSection("sec-simpson", "simpson");
+    addSubnavToggle();
+    addCatToggleBtn();
+    wireCatClicks();
+
+    // Wrap render hooks so badges and category state survive re-renders / project switches.
+    if (typeof renderMto === "function") {
+      const origMto = renderMto;
+      renderMto = function (p) { const r = origMto.apply(this, arguments); applyCatState(); updateBadges(); return r; };
+    }
+    if (typeof renderAll === "function") {
+      const origAll = renderAll;
+      renderAll = function () { const r = origAll.apply(this, arguments); applyCatState(); updateBadges(); return r; };
+    }
+    applyCatState();
+    updateBadges();
+    updateAllSectionsBtn();
+
+    // Quick-nav / in-page anchor clicks expand a collapsed target section before scrolling.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const wasCollapsed = sections.some(s => (s.wrap === target || s.wrap.contains(target)) && isCollapsed(s));
+      if (!wasCollapsed) return;
+      expandForTarget(target);
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, "", "#" + id);
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }, true);
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.slice(1);
+      if (id) expandForTarget(document.getElementById(id));
+    });
+    if (location.hash.length > 1) expandForTarget(document.getElementById(location.hash.slice(1)));
+
+    if (typeof measureStickyHeights === "function") measureStickyHeights();
+    if (typeof updateSubnavCue === "function") updateSubnavCue();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 </script>
 </body>
 </html>
